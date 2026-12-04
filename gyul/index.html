@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="팀 프로젝트 1등 팀원 한 분당 제주 귤 5kg 한 박스를 보내드려요.">
+  <title>1등 팀에게, 제주 귤 한 상자 · 챗대리의 AI연구소</title>
+  <link rel="stylesheet" href="/gyul/styles.css">
+  <script src="/gyul/gift.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top"><span class="fruit" aria-hidden="true"></span>챗대리의 AI연구소</a>
+      <a class="top-link" href="#delivery">배송 신청</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">팀 프로젝트 1등을 축하해요!</p>
+          <h1>1등 팀에게,<br><em>제주 귤</em> 한 상자</h1>
+          <p class="intro">함께 멋진 결과를 만들어낸 1등 팀에<br class="desktop-break"> 제주에서 온 겨울 선물을 보내드려요.</p>
+          <p class="gift-spec">팀원 한 분당 <strong>제주 귤 5kg 한 박스</strong></p>
+          <a class="button" href="#delivery">귤 선물 신청하기</a>
+        </div>
+        <figure class="hero-visual">
+          <img src="/gyul/images/box.webp" alt="상자 가득 담긴 제주 귤" width="1170" height="1560" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="delivery" id="delivery" aria-labelledby="delivery-title">
+      <div class="shell delivery-grid">
+        <div class="delivery-intro">
+          <h2 id="delivery-title">귤을 어디로<br>보내드릴까요?</h2>
+          <p>1등 팀원은 각자 받으실 주소를 적어주세요. 확인 후 한 분당 제주 귤 5kg 한 박스를 보내드려요.</p>
+          <figure class="orchard">
+            <img src="/gyul/images/branch.webp" alt="햇빛을 받아 익은 귤이 열린 나무" width="862" height="1150" loading="lazy">
+            <img src="/gyul/images/orchard.webp" alt="푸른 하늘 아래 펼쳐진 귤밭" width="862" height="1150" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="form-card">
+          <form id="gift-form" method="post">
+            <div class="field">
+              <label for="recipient">받는 분 이름 <span aria-hidden="true">*</span></label>
+              <input name="name" id="recipient" maxlength="60" minlength="2" required autocomplete="name" placeholder="이름을 입력해주세요">
+            </div>
+            <div class="field">
+              <label for="phone">휴대전화 번호 <span aria-hidden="true">*</span></label>
+              <input name="phone" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="19" required placeholder="010-1234-5678">
+            </div>
+            <div class="field address-field">
+              <label for="road-address">배송지 <span aria-hidden="true">*</span></label>
+              <div class="postal-row">
+                <input name="postalCode" id="postal-code" autocomplete="postal-code" aria-label="우편번호" placeholder="우편번호" readonly>
+                <button id="address-search" class="address-button" type="button">주소 검색</button>
+              </div>
+              <input name="roadAddress" id="road-address" autocomplete="address-line1" placeholder="검색해서 도로명 주소를 선택해주세요" readonly>
+              <label class="sr-only" for="address-detail">상세주소 (선택)</label>
+              <input name="addressDetail" id="address-detail" autocomplete="address-line2" maxlength="120" placeholder="상세주소 (동·호수 등, 해당하는 경우)">
+              <p class="field-hint" id="address-status" role="status"></p>
+            </div>
+            <div class="trap" aria-hidden="true"><label>비워두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="consent">
+              <label><input name="consent" type="checkbox" required><span>[필수] 개인정보 수집·이용에 동의합니다</span></label>
+              <details>
+                <summary>수집 항목과 보관 기간 보기</summary>
+                <p>귤 선물 신청 확인, 배송 및 배송 문의 처리를 위해 이름, 휴대전화 번호, 우편번호와 주소를 수집합니다. 배송을 위해 필요한 정보는 택배사에 전달되며, 신청 정보는 접수일로부터 30일 후 삭제합니다. 동의하지 않으실 수 있으며, 이 경우 선물 배송 신청이 어렵습니다.</p>
+              </details>
+            </div>
+            <p id="submit-status" role="alert"></p>
+            <button class="button submit-button" id="submit-button" type="submit" disabled>배송 신청하기</button>
+            <noscript>배송 신청에는 브라우저의 자바스크립트 설정이 필요합니다.</noscript>
+          </form>
+          <div class="success" id="success" tabindex="-1" hidden>
+            <span class="fruit" aria-hidden="true"></span>
+            <h3>배송 신청을 받았어요!</h3>
+            <p>신청 내용을 확인한 뒤 제주 귤 5kg 한 박스를 보내드릴게요.</p>
+            <p>배송지 수정이 필요한 경우 강의 공지 채널로 알려주세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">챗대리의 AI연구소</div></footer>
+
+  <dialog id="postcode-dialog" aria-labelledby="postcode-title">
+    <div class="dialog-header">
+      <h2 id="postcode-title">도로명 주소 검색</h2>
+      <form method="dialog"><button class="dialog-close" aria-label="주소 검색 닫기">닫기</button></form>
+    </div>
+    <div id="postcode-frame"></div>
+  </dialog>
+</body>
+</html>
