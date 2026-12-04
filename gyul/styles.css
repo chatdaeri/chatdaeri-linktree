@@ -2,16 +2,16 @@
   color-scheme: light;
   font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: #201e1b;
-  background: #faf9f6;
-  --page-gutter: 32px;
-  --page-top: 48px;
+  background: #f2efe8;
+  --page-gutter: 24px;
+  --page-top: 24px;
   --page-bottom: 64px;
-  --gallery-ratio: 5 / 4;
+  --gallery-ratio: 1;
   --photo-inset: 12px;
   --photo-control: 44px;
   --control-gap: 8px;
-  --photo-to-title: 32px;
-  --title-to-form: 24px;
+  --photo-to-title: 24px;
+  --title-to-form: 32px;
   --field-gap: 24px;
   --submit-offset: 8px;
 }
@@ -25,40 +25,72 @@ button:disabled { cursor: wait; opacity: .65; }
 :focus-visible { outline: 2px solid #ab4b14; outline-offset: 3px; }
 
 .page {
-  width: min(calc(100% - var(--page-gutter) * 2), 540px);
+  width: min(calc(100% - var(--page-gutter) * 2), 560px);
   margin-inline: auto;
   padding-block: var(--page-top) var(--page-bottom);
 }
-.photos { position: relative; aspect-ratio: var(--gallery-ratio); overflow: hidden; border-radius: 12px; background: #e9e1d5; }
-.photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.photos img:last-of-type { object-position: center 66%; }
+.photos { position: relative; aspect-ratio: var(--gallery-ratio); overflow: hidden; border-radius: 16px; background: #e2dbcf; }
+.photos img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .photo-button {
   position: absolute;
-  bottom: var(--photo-inset);
+  top: 50%;
+  transform: translateY(-50%);
   display: grid;
   place-items: center;
   width: var(--photo-control);
   height: var(--photo-control);
   padding: 0;
   border: 0;
-  border-radius: 8px;
-  background: #fffdf4ee;
+  border-radius: 50%;
+  background: #fffdf6f2;
   color: #201e1b;
 }
 .photo-button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.previous { right: calc(var(--photo-inset) + var(--photo-control) + var(--control-gap)); }
+.previous { left: var(--photo-inset); }
 .next { right: var(--photo-inset); }
-h1 {
-  margin-block: var(--photo-to-title) var(--title-to-form);
-  font-size: 2rem;
-  line-height: 1.25;
-  letter-spacing: -.035em;
-  overflow-wrap: anywhere;
+.photo-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 4px;
+  pointer-events: none;
 }
+.photo-pagination button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+}
+.photo-pagination button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid #fffdf6;
+  border-radius: 6px;
+  background: #26221c99;
+}
+.photo-pagination button[aria-current]::before {
+  width: 16px;
+  background: #fffdf6;
+}
+.intro {
+  display: grid;
+  gap: 8px;
+  margin-block: var(--photo-to-title) var(--title-to-form);
+}
+.origin { color: #5e574d; font-size: 14px; }
+h1 { font-size: 2.375rem; line-height: 1.15; letter-spacing: -.035em; }
+.gift-note { line-height: 1.6; word-break: keep-all; }
 #gift-form { display: grid; gap: var(--field-gap); }
 .field { display: grid; gap: var(--control-gap); }
 .field label { font-size: 15px; font-weight: 650; }
-.field input { width: 100%; min-width: 0; min-height: 48px; padding: 9px 12px; border: 1px solid #d9d4cb; border-radius: 7px; background: #fff; color: inherit; font-size: 16px; }
+.field input { width: 100%; min-width: 0; min-height: 48px; padding: 9px 12px; border: 1px solid #d9d4cb; border-radius: 10px; background: #fff; color: inherit; font-size: 16px; }
 .field input[readonly] { background: #f4f1eb; }
 .field input::placeholder { color: #6c655c; }
 .address-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--control-gap); }
@@ -85,14 +117,13 @@ dialog h2 { font-size: 18px; }
 
 @media (max-width: 600px) {
   :root {
-    --page-gutter: 20px;
-    --page-top: 24px;
+    --page-gutter: 16px;
+    --page-top: 16px;
     --page-bottom: 48px;
-    --gallery-ratio: 1;
     --photo-to-title: 24px;
-    --title-to-form: 16px;
+    --title-to-form: 24px;
     --field-gap: 20px;
   }
 
-  h1 { font-size: 1.625rem; }
+  h1 { font-size: 2rem; }
 }

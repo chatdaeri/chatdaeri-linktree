@@ -14,13 +14,21 @@ const consentDialog = document.querySelector("#consent-dialog");
 let postcodeScript;
 
 const photos = [...document.querySelectorAll(".photos img")];
+const photoPages = [...document.querySelectorAll("[data-photo-index]")];
 let photoIndex = 0;
+
+function showPhoto(index) {
+  photos[photoIndex].hidden = true;
+  photoPages[photoIndex].removeAttribute("aria-current");
+  photoIndex = (index + photos.length) % photos.length;
+  photos[photoIndex].hidden = false;
+  photoPages[photoIndex].setAttribute("aria-current", "true");
+}
 for (const control of document.querySelectorAll("[data-photo-step]")) {
-  control.addEventListener("click", () => {
-    photos[photoIndex].hidden = true;
-    photoIndex = (photoIndex + Number(control.dataset.photoStep) + photos.length) % photos.length;
-    photos[photoIndex].hidden = false;
-  });
+  control.addEventListener("click", () => showPhoto(photoIndex + Number(control.dataset.photoStep)));
+}
+for (const page of photoPages) {
+  page.addEventListener("click", () => showPhoto(Number(page.dataset.photoIndex)));
 }
 
 function confirmConsent() {
