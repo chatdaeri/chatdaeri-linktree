@@ -10,7 +10,28 @@ const roadAddress = document.querySelector("#road-address");
 const postalCode = document.querySelector("#postal-code");
 const addressDetail = document.querySelector("#address-detail");
 const requestId = crypto.randomUUID();
+const consentDialog = document.querySelector("#consent-dialog");
 let postcodeScript;
+
+const photos = [...document.querySelectorAll(".photos img")];
+let photoIndex = 0;
+for (const control of document.querySelectorAll("[data-photo-step]")) {
+  control.addEventListener("click", () => {
+    photos[photoIndex].hidden = true;
+    photoIndex = (photoIndex + Number(control.dataset.photoStep) + photos.length) % photos.length;
+    photos[photoIndex].hidden = false;
+  });
+}
+
+function confirmConsent() {
+  return new Promise((resolve) => {
+    consentDialog.returnValue = "";
+    consentDialog.addEventListener("close", () => {
+      resolve(consentDialog.returnValue === "accept");
+    }, { once: true });
+    consentDialog.showModal();
+  });
+}
 
 function loadPostcode() {
   if (window.kakao?.Postcode) return Promise.resolve();
@@ -87,14 +108,15 @@ form.addEventListener("submit", async (event) => {
   }
 
   submitButton.disabled = true;
-  submitButton.textContent = "신청하는 중…";
   try {
+    if (!await confirmConsent()) return;
+    submitButton.textContent = "신청 중…";
     const response = await fetch(endpoint, {
       method: "POST",
       credentials: "omit",
       headers: { "Content-Type": "application/json" },
       signal: AbortSignal.timeout(12000),
-      body: JSON.stringify({ ...values, requestId, consent: values.consent === "on" }),
+      body: JSON.stringify({ ...values, requestId, consent: true }),
     });
     const { result } = await response.json();
     if (response.ok && result === "accepted") {
@@ -106,14 +128,15 @@ form.addEventListener("submit", async (event) => {
       return;
     }
     const messages = {
-      duplicate: "이미 신청된 번호예요. 배송지를 수정하려면 강의 공지 채널로 알려주세요.",
-      fields: "입력하신 정보와 개인정보 동의 여부를 확인해주세요.",
+      duplicate: "이미 신청된 번호예요. 번호를 다시 확인해주세요.",
+      fields: "입력하신 정보를 다시 확인해주세요.",
     };
     submitStatus.textContent = messages[result] || "신청을 완료하지 못했어요. 잠시 후 다시 눌러주세요.";
   } catch {
     submitStatus.textContent = "신청 결과를 확인하지 못했어요. 잠시 후 다시 눌러주세요.";
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "배송 신청하기";
+    submitButton.textContent = "신청";
   }
 });
+
