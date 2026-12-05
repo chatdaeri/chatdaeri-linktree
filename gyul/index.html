@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>제주 귤</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="/gyul/styles.css">
   <script src="/gyul/gift.js" defer></script>
 </head>
@@ -29,19 +30,47 @@
     </section>
 
     <header class="intro">
-      <p class="origin"><strong>제주 애월에서 바로</strong></p>
+      <p class="origin"><strong>제주 애월에서 바로 온</strong></p>
       <h1>제주 귤</h1>
-      <p class="gift-note">1위 팀에게 맛있는 귤 1박스 (5kg)을 보내드려요</p>
     </header>
 
-    <form id="gift-form" method="post">
+    <div class="mode-tabs" role="tablist" aria-label="신청 방법">
+      <button id="gift-tab" type="button" role="tab" aria-selected="true" aria-controls="gift-panel" data-mode="gift">선물코드를 받았어요</button>
+      <button id="order-tab" type="button" role="tab" aria-selected="false" aria-controls="order-panel" data-mode="order" tabindex="-1">귤주문할게요</button>
+    </div>
+
+    <section id="gift-panel" role="tabpanel" aria-labelledby="gift-tab">
+      <p class="gift-note">1위 팀에게 맛있는 귤 1박스 (5kg)을 보내드려요</p>
+      <form class="code-form" id="code-form" method="post">
+        <label class="field-label" for="gift-code">선물코드</label>
+        <div class="address-row">
+          <input id="gift-code" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="24" required>
+          <button class="secondary" type="submit" disabled>코드 확인</button>
+        </div>
+        <p class="status" id="code-status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="order-panel" role="tabpanel" aria-labelledby="order-tab" hidden>
+      <div class="order-item">
+        <div><strong>제주 귤 10kg</strong><p class="muted">25,000원 · 배송비 포함</p></div>
+        <div class="stepper" aria-label="수량">
+          <button type="button" id="minus" aria-label="수량 줄이기">−</button>
+          <output id="quantity" aria-label="선택한 수량">1</output>
+          <button type="button" id="plus" aria-label="수량 늘리기">+</button>
+        </div>
+      </div>
+      <p class="order-total"><span>합계</span><output id="quantity-total" aria-live="polite">25,000원</output></p>
+    </section>
+
+    <form id="gift-form" method="post" hidden>
       <div class="field">
         <label for="recipient">이름</label>
         <input name="name" id="recipient" maxlength="60" minlength="2" autocomplete="name" required>
       </div>
       <div class="field">
         <label for="phone">번호</label>
-        <input name="phone" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="19" placeholder="010-1234-5678" required>
+        <input name="phone" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="000-0000-0000" required>
       </div>
       <div class="field">
         <label for="road-address">배송지</label>
@@ -54,6 +83,12 @@
         <p class="status" id="address-status" role="status"></p>
       </div>
       <div class="trap" aria-hidden="true"><label>비워두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <section id="payment" class="payment" aria-label="입금 안내" hidden>
+        <div class="total"><strong>입금할 금액</strong><output id="total">25,000원</output></div>
+        <p class="bank">농협 <span>356 0747 5680 93</span> 부안숙</p>
+        <label class="deposit"><input type="checkbox" name="depositReported" id="deposit" aria-describedby="deposit-hint"> 입금완료했어요</label>
+        <p class="deposit-hint" id="deposit-hint">입금한 뒤 체크해주세요.</p>
+      </section>
       <p class="status" id="submit-status" role="alert"></p>
       <button class="primary submit-button" id="submit-button" type="submit" disabled>신청</button>
     </form>
@@ -81,3 +116,4 @@
   </dialog>
 </body>
 </html>
+

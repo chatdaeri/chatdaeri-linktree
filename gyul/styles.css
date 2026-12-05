@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: #201e1b;
   background: #f2efe8;
   --page-gutter: 24px;
@@ -85,7 +85,7 @@ button:disabled { cursor: wait; opacity: .65; }
   margin-block: var(--photo-to-title) var(--title-to-form);
 }
 .origin { color: #5e574d; font-size: 14px; }
-h1 { font-size: 2.375rem; line-height: 1.15; letter-spacing: -.035em; }
+h1 { font-size: 3.75rem; font-weight: 900; line-height: 1.05; letter-spacing: -.025em; }
 .gift-note { line-height: 1.6; word-break: keep-all; }
 #gift-form { display: grid; gap: var(--field-gap); }
 .field { display: grid; gap: var(--control-gap); }
@@ -125,5 +125,35 @@ dialog h2 { font-size: 18px; }
     --field-gap: 20px;
   }
 
-  h1 { font-size: 2rem; }
+  h1 { font-size: 2.625rem; }
 }
+
+.mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid #ded7cb; border-radius: 12px; margin-bottom: 20px; }
+.mode-tabs button { min-height: 44px; padding: 8px 5px; border: 0; border-radius: 8px; color: #5e574d; background: transparent; font-weight: 650; word-break: keep-all; }
+.mode-tabs button[aria-selected="true"] { background: #fff; color: #201e1b; box-shadow: 0 1px 4px #34271b18; }
+#gift-panel, #order-panel { margin-bottom: 24px; }
+.code-form { display: grid; gap: 8px; margin-top: 16px; }
+.code-form input { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; border: 1px solid #d9d4cb; border-radius: 10px; background: #fff; font-size: 16px; }
+.field-label { font-size: 15px; font-weight: 650; }
+.order-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid #ded7cb; border-radius: 12px; background: #fff; }
+.muted { margin-top: 4px; color: #5e574d; font-size: 14px; }
+.stepper { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.stepper button { width: 44px; height: 44px; border: 1px solid #d9d4cb; border-radius: 50%; background: #fff; color: inherit; font-size: 20px; }
+.stepper button:disabled { cursor: default; }
+.stepper output { min-width: 2ch; text-align: center; }
+.payment { display: grid; gap: 12px; padding: 16px 0 0; border-top: 1px solid #d9d4cb; }
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+#total { font-size: 1.25rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.bank { line-height: 1.6; }
+.bank span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.deposit { display: flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+.deposit input { width: 18px; height: 18px; margin: 0; accent-color: #97501d; }
+
+
+.mode-tabs button[aria-selected="true"] { box-shadow: inset 0 0 0 1px #be834d; }
+#gift-form { margin-block-start: 24px; }
+.order-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-inline: 4px; }
+.order-total output { font-weight: 750; font-variant-numeric: tabular-nums; }
+.payment { background: #f9f5ed; padding: 16px; border: 1px solid #ded7cb; border-radius: 12px; }
+.deposit { min-height: 36px; font-weight: 650; }
+.deposit-hint { color: #5e574d; font-size: 14px; margin-top: -8px; padding-left: 26px; }
