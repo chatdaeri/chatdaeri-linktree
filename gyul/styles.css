@@ -89,6 +89,9 @@ h1 { font-size: 3.75rem; font-weight: 900; line-height: 1.05; letter-spacing: -.
 .gift-note { line-height: 1.6; word-break: keep-all; }
 #gift-form { display: grid; gap: var(--field-gap); }
 .field { display: grid; gap: var(--control-gap); }
+.person-fields { display: grid; gap: var(--field-gap); min-width: 0; margin: 0; padding: 0 0 var(--field-gap); border: 0; border-bottom: 1px solid #d9d4cb; }
+.person-fields legend { margin-bottom: 16px; padding: 0; font-size: 18px; font-weight: 700; }
+.person-heading { font-size: 18px; font-weight: 700; }
 .field label { font-size: 15px; font-weight: 650; }
 .field input { width: 100%; min-width: 0; min-height: 48px; padding: 9px 12px; border: 1px solid #d9d4cb; border-radius: 10px; background: #fff; color: inherit; font-size: 16px; }
 .field input[readonly] { background: #f4f1eb; }
@@ -157,3 +160,4 @@ dialog h2 { font-size: 18px; }
 .payment { background: #f9f5ed; padding: 16px; border: 1px solid #ded7cb; border-radius: 12px; }
 .deposit { min-height: 36px; font-weight: 650; }
 .deposit-hint { color: #5e574d; font-size: 14px; margin-top: -8px; padding-left: 26px; }
+

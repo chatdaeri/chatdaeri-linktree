@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <title>제주 귤</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="/gyul/styles.css">
-  <script src="/gyul/gift.js" defer></script>
+  <link rel="stylesheet" href="/gyul/styles.css?v=20261210-orderer">
+  <script src="/gyul/gift.js?v=20261210-orderer" defer></script>
 </head>
 <body>
   <main class="page">
@@ -64,13 +64,25 @@
     </section>
 
     <form id="gift-form" method="post" hidden>
+      <fieldset id="orderer-fields" class="person-fields" hidden disabled>
+        <legend>주문하는 분</legend>
+        <div class="field">
+          <label for="orderer-name">주문자 이름 (입금자명)</label>
+          <input name="ordererName" id="orderer-name" maxlength="60" minlength="2" autocomplete="section-orderer name" required>
+        </div>
+        <div class="field">
+          <label for="orderer-phone">주문자 연락처</label>
+          <input name="ordererPhone" id="orderer-phone" type="tel" inputmode="numeric" autocomplete="section-orderer tel-national" placeholder="000-0000-0000" required>
+        </div>
+      </fieldset>
+      <h2 id="recipient-heading" class="person-heading" hidden>받는 분</h2>
       <div class="field">
         <label for="recipient">이름</label>
-        <input name="name" id="recipient" maxlength="60" minlength="2" autocomplete="name" required>
+        <input name="name" id="recipient" maxlength="60" minlength="2" autocomplete="section-recipient name" required>
       </div>
       <div class="field">
         <label for="phone">번호</label>
-        <input name="phone" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="000-0000-0000" required>
+        <input name="phone" id="phone" type="tel" inputmode="numeric" autocomplete="section-recipient tel-national" placeholder="000-0000-0000" required>
       </div>
       <div class="field">
         <label for="road-address">배송지</label>
@@ -116,4 +128,5 @@
   </dialog>
 </body>
 </html>
+
 

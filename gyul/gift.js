@@ -39,6 +39,9 @@ const tabs = [...document.querySelectorAll("[data-mode]")];
 const payment = document.querySelector("#payment");
 const deposit = document.querySelector("#deposit");
 const phoneInput = document.querySelector("#phone");
+const ordererFields = document.querySelector("#orderer-fields");
+const ordererPhoneInput = document.querySelector("#orderer-phone");
+const recipientHeading = document.querySelector("#recipient-heading");
 const success = document.querySelector("#success");
 const orderQuantity = document.querySelector("#quantity");
 const total = document.querySelector("#total");
@@ -58,6 +61,7 @@ function formatPhone(digits) {
   if (digits.length < 7) return digits.slice(0, 3) + "-" + digits.slice(3);
   return digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7);
 }
+for (const phoneInput of [document.querySelector("#phone"), ordererPhoneInput]) {
 phoneInput.addEventListener("input", event => {
   const value = phoneInput.value;
   let index = value.slice(0, phoneInput.selectionStart).replace(/\D/g, "").length;
@@ -77,6 +81,7 @@ phoneInput.addEventListener("input", event => {
   if (phoneInput.value[caret] === "-" && !event.inputType?.startsWith("delete")) caret++;
   phoneInput.setSelectionRange(caret, caret);
 });
+}
 
 function renderMode() {
   const order = mode === "order";
@@ -93,6 +98,11 @@ function renderMode() {
   codeForm.hidden = finished || Boolean(verifiedCode);
   form.hidden = finished || (!order && !verifiedCode);
   payment.hidden = !order;
+  ordererFields.hidden = !order;
+  ordererFields.disabled = !order;
+  recipientHeading.hidden = !order;
+  document.querySelector('label[for="recipient"]').textContent = order ? "받는 분 이름" : "이름";
+  document.querySelector('label[for="phone"]').textContent = order ? "받는 분 연락처" : "번호";
   deposit.required = order;
   success.hidden = !finished;
   success.textContent = order ? "주문 접수 완료. 입금 확인 후 발송해드려요." : "신청 완료";
@@ -170,7 +180,7 @@ codeForm.addEventListener("submit", async event => {
 
 function confirmConsent() {
   document.querySelector("#consent-description").textContent = mode === "order"
-    ? "주문 확인과 배송을 위해 이름, 휴대전화 번호, 우편번호와 주소를 수집합니다. 배송에 필요한 정보는 택배사에 전달합니다. 관련 거래 기록은 5년간 보관합니다. 동의를 거부할 수 있으며, 거부하면 신청이 완료되지 않습니다."
+    ? "주문 확인과 배송을 위해 주문자와 받는 분의 이름·휴대전화 번호, 받는 분의 우편번호와 주소를 수집합니다. 받는 분의 동의를 받은 정보를 입력해주세요. 배송에 필요한 정보는 택배사에 전달합니다. 관련 거래 기록은 5년간 보관합니다. 동의를 거부할 수 있으며, 거부하면 신청이 완료되지 않습니다."
     : "귤 배송과 배송 문의 처리를 위해 이름, 휴대전화 번호, 우편번호와 주소를 수집합니다. 배송에 필요한 정보는 택배사에 전달되며, 신청일로부터 30일 후 삭제합니다. 동의를 거부할 수 있으며, 거부하면 신청이 완료되지 않습니다.";
   return new Promise((resolve) => {
     consentDialog.returnValue = "";
@@ -237,6 +247,20 @@ form.addEventListener("submit", async event => {
   submitStatus.textContent = "";
   addressStatus.textContent = "";
   const values = Object.fromEntries(new FormData(form));
+  if (mode === "order") {
+    values.ordererName = values.ordererName.trim();
+    values.ordererPhone = values.ordererPhone.replace(/\D/g, "");
+    if (values.ordererName.length < 2) {
+      submitStatus.textContent = "주문자 이름을 두 글자 이상 적어주세요.";
+      document.querySelector("#orderer-name").focus();
+      return;
+    }
+    if (!/^01[016789]\d{8}$/.test(values.ordererPhone)) {
+      submitStatus.textContent = "주문자 휴대전화 번호 11자리를 확인해주세요.";
+      ordererPhoneInput.focus();
+      return;
+    }
+  }
   values.phone = values.phone.replace(/\D/g, "");
   values.name = values.name.trim();
   if (values.name.length < 2) {
@@ -267,8 +291,10 @@ form.addEventListener("submit", async event => {
       completed.add(mode);
       form.reset();
       depositHint.hidden = false;
-      phoneInput.previousFormat = "";
-      phoneInput.previousLength = 0;
+      for (const input of [phoneInput, ordererPhoneInput]) {
+        input.previousFormat = "";
+        input.previousLength = 0;
+      }
       renderMode();
       success.focus();
       return;
@@ -293,4 +319,5 @@ form.addEventListener("submit", async event => {
     renderMode();
   }
 });
+
 
