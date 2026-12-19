@@ -3,8 +3,10 @@
 // 8×8 Bayer + fbm 구름. 원본은 화면 비율로 아래·양옆 가장자리를 정했는데, 섹션은 세로로 길어서
 // 아래 360px · 양옆 260px 띠로 정하고(위·아래 끝은 흐림) 띠 밖은 계산하지 않는다. 초당 10번, 화면에 보일 때만 그린다.
 (() => {
-  const INK = '#1c1a16', ALPHA = 0.16, P = 7, SPEED = 0.07, DENSITY = 0.05, FPS = 10;
-  const BOTTOM = 360, SIDE = 260;
+  const INK = '#1c1a16', ALPHA = 0.16, SPEED = 0.07, DENSITY = 0.05, FPS = 10;
+  const BOTTOM = 360;
+  // 좁은 화면(640px 이하)은 칸을 7 → 4px로 줄이고, 양옆 띠도 화면 폭에 맞춰 좁힌다
+  let P = 7, SIDE = 260;
   const fract = x => x - Math.floor(x);
   const hash = n => fract(Math.sin(n) * 43758.5453);
   const smooth = f => f * f * f * (f * (f * 6 - 15) + 10);
@@ -39,7 +41,7 @@
         // 위·아래 섹션 경계에서 직선으로 끊기지 않게 끝 110px은 흐린다
         const fade = ss(0, 110, py) * (1 - ss(H - 110, H, py)), wb = ss(H - BOTTOM - 60, H - 200, py) * fade;
         for (let px = 0; px < W; px += P) {
-          const w = Math.max(wb, ss(SIDE, 30, Math.min(px, W - px)) * fade);
+          const w = Math.max(wb, ss(SIDE, Math.min(30, SIDE * 0.12), Math.min(px, W - px)) * fade);
           if (w <= 0.02) continue;
           const feed = fbm((px - W / 2) / scale * 1.6, (py - H) / scale * 1.6, t * SPEED) * 0.5 - 0.65 + DENSITY - (1 - w) * 1.1;
           if (feed + bayer8(px / P, py / P) - 0.5 < 0.5) continue;
@@ -52,7 +54,10 @@
     const fit = () => {
       const box = cv.parentElement.getBoundingClientRect();
       W = Math.ceil(box.width); H = Math.ceil(box.height);
-      cv.width = W; cv.height = H;
+      const small = innerWidth <= 640, dpr = Math.min(2, devicePixelRatio || 1);
+      P = small ? 4 : 7; SIDE = small ? W * 0.3 : 260;
+      cv.width = W * dpr; cv.height = H * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
       draw(performance.now() / 1000);
     };
     const loop = now => {
