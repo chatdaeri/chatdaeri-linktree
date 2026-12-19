@@ -4,7 +4,7 @@
   // 고정 스크롤 구역([data-dash])과 첫 화면은 제외한다
   const items = document.querySelectorAll([
     '.trend-head', '.thinks > li', '.band', '.p4-label', '.p4', '.voice-one', '.sec-head', '.fit-card', '.quote',
-    '.who-photo', '.who-body > *', '.pr-head', '.pr-card', '.form', '.faq > details',
+    '.who-photo', '.who-body > *', '.pr-head', '.pr-card', '.form', '.faq > details', '.ask',
     '.intro3 > article', '.panels figure', '.round', '.cur-note', '.cur-cta'
   ].join(','));
   const io = new IntersectionObserver(entries => {
