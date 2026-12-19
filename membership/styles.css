@@ -723,3 +723,8 @@ kbd { font: 600 11px/1 var(--mono); padding: 3px 5px; border-radius: 4px; backgr
 .p4-note { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--ink-3); }
 .pr-note { width: fit-content; margin: 22px auto 0; padding: 3px 10px; border-radius: 6px; background: var(--paper); text-align: center; font-size: 13.5px; color: var(--ink-3); }
 .hero-cta + .hd-note { width: fit-content; margin: 14px 0 0 -8px; padding: 4px 8px; border-radius: 6px; background: var(--paper); }
+/* QnA 아래 카톡 채널 문의 */
+.ask { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 56px; padding: 30px 36px; background: var(--white); border: 2px solid var(--ink); border-radius: 18px; }
+.ask-h { margin-bottom: 18px; font-family: var(--serif); font-size: clamp(20px, 2vw, 24px); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
+.ask img { flex: none; width: 132px; height: 132px; image-rendering: pixelated; }
+@media (max-width: 640px) { .ask { flex-direction: column; align-items: flex-start; gap: 22px; margin-top: 40px; padding: 24px 22px; } }
