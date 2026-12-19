@@ -585,8 +585,7 @@ kbd { font: 600 11px/1 var(--mono); padding: 3px 5px; border-radius: 4px; backgr
 .hd-k { flex-basis: 100%; font-size: 15px; font-weight: 700; color: var(--ink); }
 .hd-price b { font-family: var(--serif); font-size: clamp(28px, 2.8vw, 36px); line-height: 1.1; letter-spacing: -0.02em; }
 .hd-first { padding: 3px 10px; border-radius: 99px; background: var(--accent); font-size: 13px; font-weight: 800; color: var(--ink); }
-.hd-reg { font-size: 15px; color: var(--ink-3); }
-.hd-reg::before { content: "|"; margin-right: 12px; color: var(--line-2); }
+.hd-reg { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 23px); font-weight: 700; color: var(--ink); text-decoration-thickness: 2px; }
 .hd-open { margin-top: 14px; font-size: 16px; font-weight: 600; color: var(--ink-2); }
 .hd-open b { color: var(--ink); }
 .hd-note { margin-top: 4px; font-size: 13px; color: var(--ink-3); }
@@ -656,8 +655,6 @@ kbd { font: 600 11px/1 var(--mono); padding: 3px 5px; border-radius: 4px; backgr
 .pr-p span { white-space: nowrap; }
 .pr-bill { text-wrap: balance; }
 @media (max-width: 640px) {
-  .hd-reg { flex-basis: 100%; }
-  .hd-reg::before { content: none; }
   .pr-p { gap: 6px; }
   .pr-p b { font-size: 48px; }
   .pr-p s { font-size: 18px; }
