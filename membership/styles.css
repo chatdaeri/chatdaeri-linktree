@@ -710,3 +710,16 @@ kbd { font: 600 11px/1 var(--mono); padding: 3px 5px; border-radius: 4px; backgr
 .p4s-1 .p4 h3 { margin: 0; }
 .p4s-1 .p4 ul { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; }
 .pr-items b small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+/* 푸터 사업자 정보 */
+.foot-biz { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 14px; line-height: 1.6; }
+.foot-biz div { display: flex; gap: 6px; }
+.foot-biz dt { flex: none; color: var(--ink-3); }
+.foot-biz dd { margin: 0; color: var(--ink-2); word-break: keep-all; }
+.foot-biz a { color: inherit; }
+/* 스크롤 등장 (reveal.js) */
+.rv { opacity: 0; }
+.rv-in { animation: rv-up .7s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rv-up { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
+.p4-note { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--ink-3); }
+.pr-note { width: fit-content; margin: 22px auto 0; padding: 3px 10px; border-radius: 6px; background: var(--paper); text-align: center; font-size: 13.5px; color: var(--ink-3); }
+.hero-cta + .hd-note { width: fit-content; margin: 14px 0 0 -8px; padding: 4px 8px; border-radius: 6px; background: var(--paper); }
