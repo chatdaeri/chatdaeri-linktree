@@ -1,0 +1,52 @@
+/* 홈(링크 모음) — 멤버십 페이지와 같은 톤: 종이 바탕 · 먹색 외곽선 · Hahmlet 제목 · 회색 다이아몬드 */
+@font-face { font-family: "Pretendard"; src: url("membership/assets/fonts/PretendardVariable.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Hahmlet"; src: url("membership/assets/fonts/Hahmlet-sub.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+:root {
+  --paper: #fefdfb; --card: #faf9f6; --ink: #1c1a16; --ink-2: #4a453e; --ink-3: #7a7369; --line: #d9d3c7;
+  --accent: #FF7E5F; --accent-ink: #d9532f;
+  --serif: "Hahmlet", "Pretendard", serif;
+  --font: "Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { position: relative; margin: 0; min-height: 100vh; min-height: 100svh; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--font); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+.dia { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.phone { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+.page { width: min(100%, 440px); padding: 56px 28px 40px; }
+
+.profile { text-align: center; }
+.avatar { position: relative; width: 148px; height: 148px; margin: 0 auto 22px; border: 2px solid var(--ink); border-radius: 50%; overflow: hidden; background: var(--card); }
+/* 원본 735×870에서 얼굴 중심 정사각형(약 430px)만 보여 준다 */
+.avatar img { position: absolute; left: -28%; top: -17%; width: 171%; max-width: none; height: auto; }
+.name { margin: 0 0 6px; font: 700 28px/1.3 var(--serif); letter-spacing: -.02em; }
+.tagline { margin: 0; color: var(--ink-2); font-size: 15px; font-weight: 500; }
+
+.social-links { display: flex; justify-content: center; gap: 14px; margin: 26px 0 30px; }
+.social-links a { width: 48px; height: 48px; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); transition: background .2s, color .2s; }
+.social-links a:hover { background: var(--ink); color: #fff; }
+.social-links svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.social-links svg .fill { fill: currentColor; stroke: none; }
+.social-links svg text { fill: currentColor; stroke: none; font: 700 7px Arial, sans-serif; }
+.social-links span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.links { display: grid; gap: 12px; }
+.link-card { min-height: 58px; padding: 14px 24px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); text-decoration: none; text-align: center; font-size: 16px; font-weight: 700; transition: background .2s, color .2s; }
+.link-card:hover { background: var(--ink); color: #fff; }
+.link-card.primary { background: var(--ink); color: #fff; }
+.link-card.primary:hover { background: #38342d; }
+.link-card.accent { background: var(--accent); }
+.link-card.accent:hover { background: var(--ink); }
+.link-card span { font-weight: 500; }
+
+.footer { width: fit-content; margin: 30px auto 0; padding: 4px 10px; border-radius: 6px; background: var(--paper); text-align: center; }
+.footer a { color: var(--ink-2); font-size: 14px; text-underline-offset: 3px; }
+.footer a:hover { color: var(--accent-ink); }
+.legal-links { margin: 8px 0 0; font-size: 12px; color: var(--ink-3); }
+.legal-links a { font-size: 12px; color: var(--ink-3); }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+
+@media (min-width: 640px) {
+  .phone { padding: 40px 0; }
+  .page { border: 2px solid var(--ink); border-radius: 28px; background: var(--paper); box-shadow: 8px 8px 0 var(--ink); padding: 48px 36px 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .social-links a, .link-card { transition: none; } }
