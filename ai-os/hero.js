@@ -1,86 +1,89 @@
-// 히어로: 세컨드 브레인(분야 구체 6개 + 가운데 핵)을 1비트 다이아몬드 점묘로 그린다.
-// 칸마다 구와 만나는 앞면을 찾아 빛을 계산하고 8×8 Bayer 문턱으로 켜고 끈다(diamonds.js와 같은 점묘 규칙).
-// 천천히 돌고, 마우스 쪽으로 살짝 기울며, 바깥에서 자료 점이 구체로 빨려 들어간다. 움직임 줄이기면 한 장만 그린다.
+// 히어로: 지금 대시보드의 세컨드 브레인 구체를 흰 바탕 다이아몬드 점으로 그린다.
+// 구 표면에 자료 점을 고르게 뿌리고(피보나치 구), 점마다 가장 가까운 분야 허브에 선으로 잇는다. 허브 하나는 오렌지.
+// 천천히 돌고, 마우스 쪽으로 살짝 기울며, 바깥에서 자료 점이 허브로 빨려 들어간다. 움직임 줄이기면 한 장만 그린다.
 (() => {
   const cv = document.querySelector('.hero-art');
   if (!cv) return;
   const g = cv.getContext('2d');
-  const INK = '#1c1a16', ORANGE = '#FF7E5F', P = 5;
-  const fract = x => x - Math.floor(x);
-  const bayer2 = (x, y) => fract(x / 2 + y * y * 0.75);
-  const bayer4 = (x, y) => bayer2(Math.floor(x * 0.5), Math.floor(y * 0.5)) * 0.25 + bayer2(x, y);
-  const bayer8 = (x, y) => bayer4(Math.floor(x * 0.5), Math.floor(y * 0.5)) * 0.25 + bayer2(x, y);
-  const LIGHT = (() => { const v = [-0.5, -0.6, 0.62]; const n = Math.hypot(...v); return v.map(c => c / n); })();
-  // 구: 고리 위 6개(분야) + 가운데 핵. 단위 = 그림 반지름
-  const balls = [...Array(6)].map((_, i) => ({ a: Math.PI + i * Math.PI / 3, d: 0.66, r: 0.23 + (i % 3) * 0.025 }));
+  const INK = '28,26,22', ORANGE = '255,126,95';
+  const N = 520, HUBS = 7;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let W = 0, H = 0, R = 0, cx = 0, cy = 0, yaw = 0.3, tx = 0, ty = 0, mx = 0, my = 0, last = 0, visible = true;
+  // 고정 난수(새로고침해도 같은 모양)
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const unit = () => { const z = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - z * z); return [Math.cos(a) * r, z, Math.sin(a) * r]; };
+  const hubs = [...Array(HUBS)].map((_, i) => ({ p: unit(), hot: i === 0 }));
+  const pts = [...Array(N)].map((_, i) => {
+    const y = 1 - (i + 0.5) / N * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+    const p = [Math.cos(a) * r, y, Math.sin(a) * r];
+    let h = 0, best = -9;
+    hubs.forEach((q, k) => { const d = p[0] * q.p[0] + p[1] * q.p[1] + p[2] * q.p[2]; if (d > best) { best = d; h = k; } });
+    return { p, h, link: best > 0.82 && rnd() < 0.55, s: 0.7 + rnd() * 0.6 };
+  });
+  let W = 0, H = 0, R = 0, cx = 0, cy = 0, yaw = 0.6, tx = 0, ty = 0, mx = 0, my = 0, last = 0, visible = true;
   const bits = [];
 
   const fit = () => {
     const box = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     W = box.width; H = box.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.min(W, H) * 0.46; cx = W / 2; cy = H / 2;
+    R = Math.min(W, H) * 0.42; cx = W / 2; cy = H / 2;
   };
-  // 3D 점을 화면으로: 고리는 기울어진 평면(pitch), yaw로 돈다
-  const place = (yawNow, pitch) => {
-    const out = [{ x: 0, y: 0, z: 0, r: 0.16, core: true }];
-    for (const b of balls) {
-      const x0 = Math.cos(b.a + yawNow) * b.d, z0 = Math.sin(b.a + yawNow) * b.d;
-      out.push({ x: x0, y: z0 * Math.sin(pitch), z: z0 * Math.cos(pitch), r: b.r });
-    }
-    return out;
+  // 3D → 화면: yaw로 돌고 pitch만큼 기운다. z가 클수록 앞
+  const proj = (p, yw, pt) => {
+    const x1 = p[0] * Math.cos(yw) - p[2] * Math.sin(yw), z1 = p[0] * Math.sin(yw) + p[2] * Math.cos(yw);
+    const y2 = p[1] * Math.cos(pt) - z1 * Math.sin(pt), z2 = p[1] * Math.sin(pt) + z1 * Math.cos(pt);
+    const k = 1 / (1 - z2 * 0.18);
+    return { x: cx + x1 * R * k, y: cy + y2 * R * k, z: z2 };
   };
+  const dia = (x, y, q) => { g.moveTo(x, y - q); g.lineTo(x + q, y); g.lineTo(x, y + q); g.lineTo(x - q, y); g.closePath(); };
   const spawn = () => {
-    const side = Math.random() * Math.PI * 2, far = 1.5 + Math.random() * 0.5;
-    bits.push({ x: Math.cos(side) * far, y: Math.sin(side) * far * 0.8, k: 0, s: 0.004 + Math.random() * 0.006, to: 1 + Math.floor(Math.random() * 6), hot: Math.random() < 0.25 });
+    const side = Math.random() * Math.PI * 2, far = 1.45 + Math.random() * 0.4;
+    bits.push({ x: Math.cos(side) * far, y: Math.sin(side) * far * 0.85, k: 0, s: 0.004 + Math.random() * 0.005, to: Math.floor(Math.random() * HUBS), hot: Math.random() < 0.25 });
   };
-  for (let i = 0; i < 26; i++) { spawn(); bits[i].k = Math.random(); }
+  for (let i = 0; i < 18; i++) { spawn(); bits[i].k = Math.random(); }
 
   const draw = () => {
     g.clearRect(0, 0, W, H);
-    const pitch = 1.05 + ty * 0.25, yawNow = yaw + tx * 0.35;
-    const s = place(yawNow, pitch);
-    const r = 0.564 * P;
-    const ink = new Path2D(), hot = new Path2D();
-    const x0 = Math.floor((cx - R * 1.35) / P) * P, x1 = cx + R * 1.35, y0 = Math.floor((cy - R * 1.2) / P) * P, y1 = cy + R * 1.2;
-    for (let py = y0; py < y1; py += P) for (let px = x0; px < x1; px += P) {
-      const u = (px + P / 2 - cx) / R, v = (py + P / 2 - cy) / R;
-      let best = null, bz = -9;
-      for (const b of s) {
-        const dx = u - b.x, dy = v - b.y, q = b.r * b.r - dx * dx - dy * dy;
-        if (q <= 0) continue;
-        const z = b.z + Math.sqrt(q);
-        if (z > bz) { bz = z; best = { b, nx: dx / b.r, ny: dy / b.r, nz: Math.sqrt(q) / b.r }; }
-      }
-      if (!best) continue;
-      const lit = Math.max(0, best.nx * LIGHT[0] + best.ny * LIGHT[1] + best.nz * LIGHT[2]);
-      const depth = 0.75 + 0.25 * (best.b.z + 0.6);        // 뒤쪽 구는 옅게
-      const tone = (0.18 + 0.82 * lit) * depth;               // 1 = 가장 밝음(점이 적음)
-      const ix = Math.floor(px / P), iy = Math.floor(py / P);
-      if (1 - tone < bayer8(ix, iy) + 0.06) continue;          // 어두운 곳일수록 점이 많다
-      const path = best.b.core ? hot : ink;
-      const mxp = px + P / 2, myp = py + P / 2;
-      path.moveTo(mxp, myp - r); path.lineTo(mxp + r, myp); path.lineTo(mxp, myp + r); path.lineTo(mxp - r, myp); path.closePath();
-    }
-    g.fillStyle = INK; g.fill(ink);
-    g.fillStyle = ORANGE; g.fill(hot);
-    // 자료 점: 바깥에서 구체로 빨려 들어간다
+    const yw = yaw + tx * 0.4, pt = -0.32 + ty * 0.25;
+    const H2 = hubs.map(h => proj(h.p, yw, pt));
+    const P2 = pts.map(o => proj(o.p, yw, pt));
+    // 테두리 원
+    g.lineWidth = 1; g.strokeStyle = `rgba(${INK},.12)`;
+    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+    // 허브로 가는 선
+    pts.forEach((o, i) => {
+      if (!o.link) return;
+      const a = P2[i], b = H2[o.h], f = (a.z + b.z + 2) / 4;
+      g.strokeStyle = `rgba(${hubs[o.h].hot ? ORANGE : INK},${0.05 + f * 0.22})`;
+      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    });
+    // 자료 점(뒤쪽은 옅고 작게)
+    pts.forEach((o, i) => {
+      const a = P2[i], f = (a.z + 1) / 2;
+      g.fillStyle = `rgba(${hubs[o.h].hot ? ORANGE : INK},${0.18 + f * 0.72})`;
+      g.beginPath(); dia(a.x, a.y, (1.2 + f * 1.8) * o.s); g.fill();
+    });
+    // 허브
+    H2.forEach((a, k) => {
+      const f = (a.z + 1) / 2, c = hubs[k].hot ? ORANGE : INK;
+      g.fillStyle = `rgba(${c},${0.12 * (0.4 + f)})`; g.beginPath(); g.arc(a.x, a.y, 12 + f * 8, 0, Math.PI * 2); g.fill();
+      g.fillStyle = `rgba(${c},${0.45 + f * 0.55})`; g.beginPath(); dia(a.x, a.y, 4 + f * 3); g.fill();
+    });
+    // 바깥 자료 점이 허브로 빨려 들어간다
     for (const p of bits) {
-      const t = s[p.to], e = p.k * p.k;
-      const x = cx + (p.x + (t.x - p.x) * e) * R, y = cy + (p.y + (t.y - p.y) * e) * R;
-      const a = Math.min(1, p.k * 4) * (1 - Math.max(0, p.k - 0.85) / 0.15);
-      g.globalAlpha = a; g.fillStyle = p.hot ? ORANGE : INK;
-      const q = p.hot ? 3.4 : 2.6;
-      g.beginPath(); g.moveTo(x, y - q); g.lineTo(x + q, y); g.lineTo(x, y + q); g.lineTo(x - q, y); g.closePath(); g.fill();
+      const t = H2[p.to], e = p.k * p.k;
+      const x = cx + p.x * R + (t.x - cx - p.x * R) * e, y = cy + p.y * R + (t.y - cy - p.y * R) * e;
+      g.globalAlpha = Math.min(1, p.k * 4) * (1 - Math.max(0, p.k - 0.85) / 0.15);
+      g.fillStyle = `rgb(${p.hot ? ORANGE : INK})`;
+      g.beginPath(); dia(x, y, p.hot ? 3.4 : 2.6); g.fill();
     }
     g.globalAlpha = 1;
   };
   const tick = now => {
     if (!visible || still.matches) { last = 0; return; }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
-    yaw += dt * 0.22;
+    yaw += dt * 0.16;
     tx += (mx - tx) * 0.06; ty += (my - ty) * 0.06;
     for (let i = bits.length - 1; i >= 0; i--) { bits[i].k += bits[i].s * dt * 60; if (bits[i].k >= 1) { bits.splice(i, 1); spawn(); } }
     draw();
