@@ -1,3 +1,30 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/membership",
+      "destination": "/ai-os/",
+      "permanent": false
+    },
+    {
+      "source": "/membership/",
+      "destination": "/ai-os/",
+      "permanent": false
+    },
+    {
+      "source": "/membership/index.html",
+      "destination": "/ai-os/",
+      "permanent": false
+    },
+    {
+      "source": "/membership/ai-os.html",
+      "destination": "/ai-os/",
+      "permanent": false
+    },
+    {
+      "source": "/membership/refund.html",
+      "destination": "/ai-os/",
+      "permanent": false
+    }
+  ]
 }
