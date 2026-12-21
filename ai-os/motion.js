@@ -7,11 +7,12 @@
   // [6] 대시보드: 섹션을 고정하고 스크롤에 맞춰 패널로 차례로 확대 + 세컨드 브레인 구체를 스크롤만큼 돌린다 (데스크톱만)
   mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
     const dash = document.querySelector('[data-dash]');
+    if (!dash) return;
     const frame = dash.querySelector('.shot-frame'), media = frame.querySelector('.shot-media');
     const steps = [...dash.querySelectorAll('.dash-steps li')];
     document.documentElement.classList.add('motion-on');
     // 영상 원본 1600×1000 기준 영역 [x0, y0, x1, y1]. null = 전체
-    const regions = [null, [24, 60, 396, 240], [430, 330, 1170, 860], [1204, 465, 1576, 717], [1204, 741, 1576, 1000], null];
+    const regions = [null, [24, 60, 396, 240], [470, 240, 1130, 860], [1204, 465, 1576, 717], [1204, 741, 1576, 1000], null];
     const view = r => {
       const W = frame.clientWidth, H = frame.clientHeight, k = W / 1600;
       if (!r) return { x: 0, y: 0, scale: 1 };
@@ -41,8 +42,8 @@
       }
     });
 
-    // 구체 회전: 영상(134프레임 = 한 바퀴, 처음과 끝이 이어짐)을 재생하지 않고 스크롤 위치의 장면으로 옮긴다. 섹션을 지나는 동안 두 바퀴
-    const TURNS = 2;
+    // 구체 회전: 영상(240프레임, 8초)을 재생하지 않고 스크롤 위치의 장면으로 옮긴다. 섹션을 지나는 동안 한 번
+    const TURNS = 1;
     let want = 0, busy = false;
     const seek = () => {
       const d = media.duration;

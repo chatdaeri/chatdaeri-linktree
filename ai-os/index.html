@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드 코드로 만드는 AI 에이전트 시스템 — 사전 신청 | 챗대리</title>
+<meta name="description" content="내 업무에 맞춘 자동화를 만들고, 한 화면에서 보는 AI 업무 대시보드까지. 사전 신청 109,000원, 정가 169,000원.">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style>
+@font-face { font-family: "Hahmlet"; src: url("assets/fonts/Hahmlet-sub-261221b.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+.perks + .btn { margin-top: 32px; }
+.announce s { opacity: .65; }
+.unit { align-content: start; grid-template-rows: auto auto 1fr; }
+.unit-date { grid-column: 1; margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.tiers { grid-template-columns: 1fr; }
+.sec-reviews { border-top: 1.5px solid var(--ink); }
+.voice-one { max-width: 900px; margin: 0 auto 56px; text-align: center; }
+.voice-one blockquote { margin: 0; font-family: var(--serif); font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; line-height: 1.55; letter-spacing: -0.02em; text-wrap: pretty; }
+.voice-one blockquote::before { content: "“"; display: block; margin-bottom: 6px; font-size: 56px; line-height: 1; color: var(--accent); }
+.voice-one figcaption { margin-top: 18px; font-size: 14px; color: var(--ink-3); }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.quote { margin: 0; padding: 28px 30px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--line-2); }
+.quote blockquote { margin: 0; font-size: 17px; line-height: 1.65; }
+.quote blockquote::before { content: "“"; display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--accent); }
+.quote figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-3); }
+@media (max-width: 900px) { .quotes { grid-template-columns: 1fr; } .quote { padding: 22px; } }
+.perk h3 small { font-family: var(--font); font-size: 15px; font-weight: 600; color: var(--accent-ink); letter-spacing: 0; }
+.ask { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 8px; padding: 30px 36px; background: var(--white); border: 2px solid var(--ink); border-radius: 18px; }
+.ask-h { margin-bottom: 18px; font-family: var(--serif); font-size: clamp(20px, 2vw, 24px); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
+.ask img { flex: none; width: 132px; height: 132px; image-rendering: pixelated; }
+@media (max-width: 640px) { .ask { flex-direction: column; align-items: flex-start; gap: 22px; padding: 24px 22px; } }
+.scn { display: block; width: 100%; height: auto; padding: 14px 14px 0; background: var(--paper-2); border-bottom: 2px solid var(--line-2); }
+.scn text { font-family: var(--font); letter-spacing: -.02em; }
+.scn g { animation-iteration-count: infinite; animation-duration: 6s; }
+.scn .look, .scn .hop, .scn .bob, .scn .jit, .scn .tear, .scn .blink, .scn .cur, .scn .spin2, .scn .fa, .scn .fb, .scn .hl { animation-timing-function: steps(1); }
+.scn .look { animation-name: s-look; animation-duration: 1.6s; }
+.scn .hop { animation-name: s-hop; }
+.scn .bob { animation-name: s-bob; animation-duration: 1s; }
+.scn .jit { animation-name: s-jit; animation-duration: 1.2s; }
+.scn .tear { animation-name: s-tear; animation-duration: 1.4s; }
+.scn .blink, .scn .cur { animation-name: s-blink; animation-duration: 1.2s; }
+.scn .d1 { animation-delay: .5s; } .scn .d2 { animation-delay: 1s; }
+.scn .hl { animation-name: s-hl; animation-duration: 1.8s; } .scn .hl.d1 { animation-delay: .6s; } .scn .hl.d2 { animation-delay: 1.2s; }
+.scn .inr { animation-name: s-inr; animation-timing-function: steps(9); }
+.scn .fly { animation-name: s-fly; animation-timing-function: steps(9); }
+.scn .plug { animation-name: s-plug; animation-timing-function: steps(5); }
+.scn .carry { animation-name: s-carry; animation-duration: 3s; animation-timing-function: steps(8); }
+.scn .rise { animation-name: s-rise; animation-timing-function: steps(8); }
+.scn .sun { animation-name: s-sun; animation-timing-function: steps(7); }
+.scn .press { animation-name: s-press; animation-timing-function: steps(1); }
+.scn .old { opacity: 0; animation-name: s-old; animation-timing-function: steps(1); }
+.scn .p1 { animation-name: s-p1; animation-timing-function: steps(1); } .scn .p2 { animation-name: s-p2; animation-timing-function: steps(1); } .scn .p3 { animation-name: s-p3; animation-timing-function: steps(1); }
+.scn .spin2 { animation-name: s-blink; animation-duration: 1s; }
+.scn .fa { animation-name: s-fa; animation-duration: .8s; } .scn .fb { opacity: 0; animation-name: s-fb; animation-duration: .8s; }
+@keyframes s-look { 0% { transform: translateX(-1px); } 40% { transform: translateX(1px); } 80% { transform: none; } }
+@keyframes s-hop { 0%, 44%, 52%, 60% { transform: none; } 40%, 48%, 56% { transform: translateY(-1.5px); } }
+@keyframes s-bob { 0% { transform: none; } 50% { transform: translateY(-.8px); } }
+@keyframes s-jit { 0%, 40% { transform: none; } 20%, 60% { transform: translateX(.6px); } }
+@keyframes s-tear { 0% { opacity: 1; transform: none; } 25% { transform: translateY(1.5px); } 50% { opacity: 0; } }
+@keyframes s-blink { 0% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes s-hl { 0% { transform: translateY(-1px); } 33% { transform: none; } }
+@keyframes s-inr { 0%, 4% { transform: translateX(38px); } 34%, 100% { transform: none; } }
+@keyframes s-fly { 0%, 8% { transform: translate(var(--x), var(--y)); } 40%, 100% { transform: none; } }
+@keyframes s-plug { 0%, 10% { transform: translateX(var(--x)); } 34%, 100% { transform: none; } }
+@keyframes s-carry { 0% { transform: translateX(-10px); } 70%, 100% { transform: translateX(17px); } }
+@keyframes s-rise { 0%, 14% { transform: translateY(26px); } 42%, 100% { transform: none; } }
+@keyframes s-sun { 0% { transform: translateY(16px); } 35%, 100% { transform: none; } }
+@keyframes s-press { 0% { transform: none; } 8% { transform: translateY(2px); } 16% { transform: none; } }
+@keyframes s-old { 0% { opacity: 1; } 38% { opacity: 0; } }
+@keyframes s-p1 { 0% { opacity: 0; } 14% { opacity: 1; } }
+@keyframes s-p2 { 0% { opacity: 0; } 32% { opacity: 1; } }
+@keyframes s-p3 { 0% { opacity: 0; } 48% { opacity: 1; } }
+@keyframes s-fa { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes s-fb { 0% { opacity: 0; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .scn g { animation: none !important; } }
+.scn .run { animation-name: s-run; animation-timing-function: steps(1); }
+.scn .leap { animation-name: s-leap; animation-timing-function: steps(1); }
+@keyframes s-run { 0% { transform: translateX(-46px); } 5% { transform: translateX(-43px); } 10% { transform: translateX(-40px); } 15% { transform: translateX(-34px); } 19% { transform: translateX(-28px); } 23% { transform: translateX(-23px); } 28% { transform: translateX(-20px); } 33% { transform: translateX(-13px); } 37% { transform: translateX(-7px); } 41% { transform: translateX(-2px); } 45%, 100% { transform: none; } }
+@keyframes s-leap { 0%, 10% { transform: none; } 11% { transform: translateY(-4px); } 15% { transform: translateY(-5px); } 19% { transform: translateY(-4px); } 23% { transform: none; } 29% { transform: translateY(-4px); } 33% { transform: translateY(-5px); } 37% { transform: translateY(-4px); } 41%, 100% { transform: none; } }
+/* 02 달라지는 점 3개: 장면 + 한 문장 */
+.gain { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.gain li { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--white); }
+.gain .scn { height: 100%; background: #ffe3da; border: 0; border-right: 2px solid var(--ink); }
+.gain h3 { padding: 32px 44px; font-family: var(--font); font-size: clamp(20px, 2vw, 25px); font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; text-wrap: balance; }
+/* 03 만드는 6단계: 칸이 한 단계에 하나씩 찬다 */
+.sec-steps .sec-head { max-width: 900px; }
+.steps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.steps li { display: grid; grid-template-columns: 224px 1fr; gap: 44px; align-items: center; padding: 32px 0; border-bottom: 1px solid var(--line-2); }
+.steps .scn.ut { width: 224px; margin: 0; }
+.lv { display: flex; gap: 5px; margin-bottom: 12px; }
+.lv i { width: 26px; height: 8px; background: var(--line); } .lv i.on { background: var(--accent); }
+.steps h3 { font-family: var(--font); font-size: 22px; line-height: 1.45; letter-spacing: -0.02em; text-wrap: pretty; }
+.steps h3 b { margin-right: 10px; color: var(--accent-ink); }
+.steps li p { margin-top: 8px; font-size: 17px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.steps li p.give { margin-top: 12px; font-size: 15px; font-weight: 700; color: var(--accent-ink); }
+/* 04 mav 호출 화면 */
+.mav { margin: 0; } .mav video { width: 100%; border: 2px solid var(--ink); border-radius: 14px; background: var(--white); }
+/* 06 제공 혜택 · 11 가격 */
+.perks-3 { grid-template-columns: repeat(3, 1fr); } .perks-3 .perk { border: 2px solid var(--ink); }
+.perks-3 .perk h3 { line-height: 1.45; text-wrap: balance; }
+.perk-n { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.perks-3 .when { margin-bottom: 10px; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+.sec-apply .tier { margin-top: 28px; gap: 12px; padding: 22px 26px; } .sec-apply .tier-p b { font-size: clamp(38px, 4vw, 48px); }
+.sec-apply .price-note { margin: 12px 0 0; }
+.has-dia .date-note, .has-dia .price-note, #hero .date-note { width: fit-content; background: var(--paper); box-shadow: 0 0 0 4px var(--paper); }
+@media (max-width: 900px) { .perks-3 { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .gain { gap: 16px; } .gain li { grid-template-columns: 1fr; } .gain .scn { height: auto; border-right: 0; border-bottom: 2px solid var(--ink); } .gain h3 { padding: 18px 20px 22px; font-size: 18px; }
+  .steps li { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; } .steps .scn.ut { width: 168px; } .steps h3 { font-size: 19px; } .steps li p { font-size: 16px; }
+}
+/* 단원 썸네일 */
+.unit { grid-template-rows: auto auto auto 1fr; }
+.lessons { grid-row: 1 / span 4; }
+.scn.ut { grid-column: 1; justify-self: start; width: 168px; margin-top: 14px; padding: 6px 8px 0; background: var(--paper-2); border: 1.5px solid var(--line-2); border-radius: 12px; }
+@media (max-width: 900px) { .unit { grid-template-rows: none; } .lessons { grid-row: auto; } .scn.ut { width: 144px; margin-top: 12px; } }
+/* v2 구역 */
+.sec-line { border-top: 1.5px solid var(--ink); }
+.sec-bone + .sec { border-top: 0; }
+.sec-reviews { border-top: 1.5px solid var(--ink); }
+.why > li { display: grid; grid-template-rows: auto 1fr; }
+.why .scn { border-bottom-color: var(--ink); }
+.why-t { padding: 26px 32px 30px; }
+.why h3, .sub-head h3 { font-family: var(--font); font-weight: 700; letter-spacing: -0.01em; }
+.why h3 { font-size: 24px; line-height: 1.4; }
+.why-t p { margin-top: 6px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.sub-head { margin: 88px 0 32px; }
+.sub-head h3 { font-size: 26px; line-height: 1.35; }
+.sub-head p { margin-top: 8px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.ask { margin-top: 56px; }
+@media (max-width: 760px) { .why-t { padding: 16px 18px 20px; } .why h3 { font-size: 18px; } .sub-head { margin: 56px 0 24px; } .sub-head h3 { font-size: 22px; } .ask { margin-top: 24px; } }
+@media (max-width: 900px) { #hero .hero-in { max-height: none; } #hero .hero-copy { padding-bottom: 48px; } }
+/* 완성 결과물 캐러셀 */
+#why, #out { container-type: inline-size; }   /* 창이 아니라 구역 폭에 맞춰 화살표가 늘 보이게 */
+.cred-l { padding: 13px 0; font-size: 15px; line-height: 1.6; border-bottom: 1px solid var(--line-2); text-wrap: pretty; }
+.pk { --out: min(100cqw - 72px, 1440px); --c: 62%; --g: 24px; position: relative; width: var(--out); margin-left: calc((100% - var(--out)) / 2); }
+.pk-out { --c: 76%; }
+.pk-view { overflow: hidden; border-radius: 18px; }
+.pk-in { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: var(--c); justify-content: center; }
+.pk-in > li { grid-area: 1 / 1; position: relative; min-width: 0; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--white); transform: translateX(calc(var(--d, 0) * (100% + var(--g)))); transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+.pk:not(.ready) .pk-in { display: grid; gap: 24px; } .pk:not(.ready) .pk-in > li { grid-area: auto; }
+.pk-in > li.jump { transition: none; }
+.pk-in > li::after { content: ""; position: absolute; inset: 0; background: var(--paper); opacity: .55; transition: opacity .4s; pointer-events: none; }
+.pk-in > li.on::after { opacity: 0; }
+/* 양옆 카드의 바깥 테두리 */
+.pk-view::before, .pk-view::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: 18px; border: 2px solid var(--ink); pointer-events: none; }
+.pk-view::before { left: 0; border-right: 0; border-radius: 18px 0 0 18px; } .pk-view::after { right: 0; border-left: 0; border-radius: 0 18px 18px 0; }
+.pk-b { position: absolute; z-index: 3; top: 50%; width: 64px; height: 64px; margin-top: -32px; border: 2px solid var(--ink); border-radius: 50%; background: var(--white); color: var(--ink); font: 700 22px/1 var(--font); cursor: pointer; transition: background .2s, color .2s; }
+.pk-b:hover { background: var(--ink); color: var(--white); }
+.pk-prev { left: -32px; } .pk-next { right: -32px; }
+.pk-s { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: center; padding: 32px; }
+.pk-s .sub-head { margin: 0 0 24px; }
+.pk-s .mav video { display: block; height: auto; }
+.mav figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.dots { display: none; }
+/* 대시보드 설명선: 상자 위치는 화면 이미지(1600×1000) 기준 % */
+.anno { position: relative; margin: 124px 244px 0 0; align-self: start; }
+.anno-img { position: relative; }
+.anno-img img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 14px; background: #0c0a09; }
+.anno-img i { position: absolute; border: 2.5px solid var(--accent); border-radius: 8px; }
+.b1 { left: .7%; top: 5%; width: 24.8%; height: 63.2%; } .b2 { left: 26.3%; top: 5%; width: 47.4%; height: 80%; }
+.b3 { left: 74.7%; top: 45.8%; width: 24.4%; height: 27%; } .b4 { left: 74.7%; top: 73.8%; width: 24.4%; height: 25%; }
+.b5 { left: 74.7%; top: 5%; width: 24.4%; height: 39.8%; }
+.anno ol { list-style: none; margin: 0; padding: 0; }
+.anno li { position: absolute; display: grid; gap: 4px; }
+.anno li b { font-size: 17px; line-height: 1.4; } .anno li span { font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.anno li::before { content: ""; position: absolute; background: var(--accent); }
+.c1, .c2 { bottom: 95%; height: calc(5% + 116px); align-content: start; padding-left: 16px; }
+.c1 { left: 20.5%; width: 27%; } .c2 { left: 50%; width: 40%; }
+.c1::before, .c2::before { left: 0; top: 4px; bottom: 0; width: 2.5px; }
+.c3, .c4, .c5 { left: calc(99.1% + 44px); width: 212px; } .c3 { top: 50%; } .c4 { top: 80%; } .c5 { top: 16%; }
+.c3::before, .c4::before, .c5::before { right: 100%; margin-right: 10px; top: 11px; width: 34px; height: 2.5px; }
+@media (max-width: 1240px) {
+  .anno { margin: 0; } .anno ol { counter-reset: a; display: grid; gap: 14px; margin-top: 18px; }
+  .anno li, .c1, .c2, .c3, .c4, .c5 { position: relative; inset: auto; width: auto; height: auto; padding: 0 0 0 36px; }
+  .anno li::before, .c1::before, .c2::before, .c3::before, .c4::before, .c5::before { counter-increment: a; content: counter(a); inset: 0 auto auto 0; margin: 0; }
+  .anno-img { counter-reset: b; } .anno-img i::before { counter-increment: b; content: counter(b); position: absolute; left: -2px; top: -2px; }
+  .anno li::before, .anno-img i::before { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; font: 700 13px/1 var(--font); }
+  .anno-img i { border-width: 2px; }
+}
+@media (max-width: 760px) {
+  .pk { --out: 100cqw; --c: calc(100% - 56px); --g: 10px; padding-bottom: 68px; }
+  .pk-view { border-radius: 0; transition: height .3s ease; } .pk-view::before, .pk-view::after { display: none; }
+  .pk-in { align-items: start; }
+  .pk-b { top: auto; bottom: 0; width: 48px; height: 48px; margin: 0; font-size: 18px; } .pk-prev { left: calc(50% - 54px); } .pk-next { right: calc(50% - 54px); }
+  .pk-s { padding: 20px 16px; } .pk-s .sub-head { margin-bottom: 18px; }
+}
+/* 휴대폰: 설명 5개를 한 개씩 넘겨 보고, 보고 있는 번호만 화면 이미지에서 또렷하게 */
+@media (max-width: 760px) {
+  .anno ol { display: flex; gap: 0; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; } .anno ol::-webkit-scrollbar { display: none; }
+  .anno li { flex: 0 0 100%; min-width: 0; align-content: start; scroll-snap-align: start; scroll-snap-stop: always; }
+  .anno-img i { opacity: .4; transition: opacity .2s; } .anno-img i.on { opacity: 1; }
+  .dots { display: flex; justify-content: center; margin-top: 8px; }
+  .dots button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); transition: background .2s; } .dots button[aria-current]::before { background: var(--accent); }
+}
+@media (min-width: 761px) and (max-width: 1240px) { .anno ol { grid-template-columns: 1fr 1fr; gap: 16px 24px; align-items: start; } }
+@media (prefers-reduced-motion: reduce) { .pk-in > li, .pk-in > li::after, .pk-view { transition: none; } }
+.lessons.ms li { grid-template-columns: auto 1fr; gap: 14px; } .lessons.ms li span { font: 700 15px/1.5 var(--font); color: var(--ink); }
+/* 제공 스킬 */
+.kit-w { grid-column: 2; grid-row: 1 / span 4; }
+.sk { margin-top: 22px; padding-top: 20px; border-top: 1px dashed var(--line-2); }
+.sk-h { font-size: 18px; font-weight: 700; color: var(--accent-ink); }
+.sk dl { margin: 8px 0 0; } .sk dl > div { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; padding: 8px 0; font-size: 15px; line-height: 1.6; }
+.sk dt { font-weight: 700; } .sk dd { margin: 0; color: var(--ink-2); text-wrap: pretty; }
+@media (max-width: 900px) { .kit-w { grid-column: 1; grid-row: auto; } }
+@media (max-width: 760px) { .sk dl > div { grid-template-columns: 1fr; } }
+/* 단원 결과 한 줄 */
+.les { grid-column: 2; grid-row: 1 / span 4; }
+.lessons em { display: inline-block; margin-right: 8px; padding: 1px 7px; border: 1px solid var(--accent-ink); border-radius: 6px; font-size: 12px; font-style: normal; font-weight: 700; color: var(--accent-ink); }
+.gain-l { display: flex; gap: 8px; margin-top: 18px; font-size: 16px; font-weight: 700; line-height: 1.5; } .gain-l span { color: var(--accent-ink); }
+@media (max-width: 900px) { .les { grid-column: 1; grid-row: auto; } }
+</style>
+</head>
+<body>
+
+<a class="announce" href="#apply">
+  <span>사전 신청 109,000원 <s>169,000원</s></span>
+  <span aria-hidden="true">→</span>
+</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="챗대리"><img src="assets/img/logo.png" alt="CHATdaeri" width="148" height="19"></a>
+    <nav class="nav-links" aria-label="페이지 안내">
+      <a href="#curriculum">커리큘럼</a>
+      <a href="#beta">제공 혜택</a>
+      <a href="#qna">QnA</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#apply">사전 신청 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- [1] 히어로: 세컨브레인을 다이아몬드 점묘로 (hero.js) -->
+<section class="hero" id="hero" aria-labelledby="hero-h">
+  <canvas class="dia" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="hero-eb"><span>[</span> 챗대리 온라인 강의 · 6시간 내외 <span>]</span></p>
+      <p class="hero-hook">AI를 쓰는 사람에서, AI를 부리는 사람으로</p>
+      <h1 id="hero-h">클로드 코드로 만드는<br>AI 에이전트 시스템</h1>
+      <p class="hero-sub">클로드 기초부터 대시보드 구축까지</p>
+      <dl class="hero-dates">
+        <div><dt>오픈 예정일</dt><dd>1월 3일</dd></div>
+      </dl>
+      <p class="date-note">*개강 일정은 AI 트렌드 반영 등 커리큘럼 품질 유지를 위해 일부 변경되거나 지연될 수 있습니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#apply">사전 신청 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="#curriculum">커리큘럼 보기</a>
+      </div>
+    </div>
+    <canvas class="hero-art" role="img" aria-label="분야 구체 여섯 개와 가운데 핵으로 된 세컨브레인이 다이아몬드 점으로 그려져 천천히 돌고, 바깥의 자료 점들이 구체로 모여듭니다"></canvas>
+  </div>
+</section>
+
+<!-- [1] 자동화가 돌아가지 않는 이유 (_source/why-scenes.py) -->
+<section class="sec has-dia" id="why" aria-labelledby="why-h">
+  <canvas class="dia" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="n">01</span> / 자동화의 한계</p>
+      <h2 id="why-h">열심히 만든 자동화, 제대로 돌아가지 않는 이유는?</h2>
+    </div>
+    <div class="pk pk-why" role="group" aria-roledescription="캐러셀" aria-label="자동화가 제대로 돌아가지 않는 이유">
+      <div class="pk-view"><ol class="pk-in why">
+      <li><svg class="scn" viewBox="0 0 72 26" preserveAspectRatio="xMidYMax meet" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="1" width="13" height="11" fill="#1e1916"/><rect x="2.8" y="1.8" width="11.4" height="9.4" fill="#fff"/><g class="fa"><rect x="7.5" y="2.5" width="2" height="8" fill="#4a4340"/><rect x="4.5" y="5.5" width="8" height="2" fill="#4a4340"/><rect x="5.8" y="3.8" width="5.4" height="5.4" fill="#4a4340"/></g><g class="fb"><rect x="5.5" y="3.5" width="6" height="6" fill="#4a4340"/><rect x="4.7" y="2.7" width="2" height="2" fill="#4a4340"/><rect x="10.3" y="2.7" width="2" height="2" fill="#4a4340"/><rect x="4.7" y="8.3" width="2" height="2" fill="#4a4340"/><rect x="10.3" y="8.3" width="2" height="2" fill="#4a4340"/></g><rect x="7.5" y="5.5" width="2" height="2" fill="#fff"/><rect x="2" y="14" width="13" height="11" fill="#1e1916"/><rect x="2.8" y="14.8" width="11.4" height="9.4" fill="#fff"/><g class="blink "><rect x="6" y="17" width="1" height="1" fill="#e3524a"/><rect x="10" y="17" width="1" height="1" fill="#e3524a"/><rect x="7" y="18" width="1" height="1" fill="#e3524a"/><rect x="9" y="18" width="1" height="1" fill="#e3524a"/><rect x="8" y="19" width="1" height="1" fill="#e3524a"/><rect x="7" y="20" width="1" height="1" fill="#e3524a"/><rect x="9" y="20" width="1" height="1" fill="#e3524a"/><rect x="6" y="21" width="1" height="1" fill="#e3524a"/><rect x="10" y="21" width="1" height="1" fill="#e3524a"/></g><rect x="16" y="1" width="13" height="11" fill="#1e1916"/><rect x="16.8" y="1.8" width="11.4" height="9.4" fill="#fff"/><g class="blink d1"><rect x="20" y="4" width="1" height="1" fill="#e3524a"/><rect x="24" y="4" width="1" height="1" fill="#e3524a"/><rect x="21" y="5" width="1" height="1" fill="#e3524a"/><rect x="23" y="5" width="1" height="1" fill="#e3524a"/><rect x="22" y="6" width="1" height="1" fill="#e3524a"/><rect x="21" y="7" width="1" height="1" fill="#e3524a"/><rect x="23" y="7" width="1" height="1" fill="#e3524a"/><rect x="20" y="8" width="1" height="1" fill="#e3524a"/><rect x="24" y="8" width="1" height="1" fill="#e3524a"/></g><rect x="16" y="14" width="13" height="11" fill="#1e1916"/><rect x="16.8" y="14.8" width="11.4" height="9.4" fill="#fff"/><g class="fa"><rect x="21.5" y="15.5" width="2" height="8" fill="#4a4340"/><rect x="18.5" y="18.5" width="8" height="2" fill="#4a4340"/><rect x="19.8" y="16.8" width="5.4" height="5.4" fill="#4a4340"/></g><g class="fb"><rect x="19.5" y="16.5" width="6" height="6" fill="#4a4340"/><rect x="18.7" y="15.7" width="2" height="2" fill="#4a4340"/><rect x="24.3" y="15.7" width="2" height="2" fill="#4a4340"/><rect x="18.7" y="21.3" width="2" height="2" fill="#4a4340"/><rect x="24.3" y="21.3" width="2" height="2" fill="#4a4340"/></g><rect x="21.5" y="18.5" width="2" height="2" fill="#fff"/><g transform="translate(30 10)"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><rect x="4" y="4" width="1" height="1" fill="#1e1916"/><rect x="7" y="4" width="1" height="1" fill="#1e1916"/><rect x="5" y="6.2" width="2" height="0.7" fill="#1e1916"/><rect x="3.4" y="3.1" width="1.2" height="0.6" fill="#1e1916"/><rect x="7.4" y="3.1" width="1.2" height="0.6" fill="#1e1916"/><g class="tear"><rect x="4" y="5" width="1" height="1.4" fill="#5fb0e5"/></g><g class="tear d1"><rect x="7" y="5" width="1" height="1.4" fill="#5fb0e5"/></g></g><g class="bob"><rect x="34.5" y="2" width="1" height="1" fill="#FF7E5F"/><rect x="35.5" y="2" width="1" height="1" fill="#FF7E5F"/><rect x="36.5" y="2" width="1" height="1" fill="#FF7E5F"/><rect x="36.5" y="3" width="1" height="1" fill="#FF7E5F"/><rect x="35.5" y="4" width="1" height="1" fill="#FF7E5F"/><rect x="36.5" y="4" width="1" height="1" fill="#FF7E5F"/><rect x="35.5" y="5" width="1" height="1" fill="#FF7E5F"/><rect x="35.5" y="7" width="1" height="1" fill="#FF7E5F"/></g><rect x="43" y="1" width="13" height="11" fill="#1e1916"/><rect x="43.8" y="1.8" width="11.4" height="9.4" fill="#fff"/><g class="fa"><rect x="48.5" y="2.5" width="2" height="8" fill="#4a4340"/><rect x="45.5" y="5.5" width="8" height="2" fill="#4a4340"/><rect x="46.8" y="3.8" width="5.4" height="5.4" fill="#4a4340"/></g><g class="fb"><rect x="46.5" y="3.5" width="6" height="6" fill="#4a4340"/><rect x="45.7" y="2.7" width="2" height="2" fill="#4a4340"/><rect x="51.3" y="2.7" width="2" height="2" fill="#4a4340"/><rect x="45.7" y="8.3" width="2" height="2" fill="#4a4340"/><rect x="51.3" y="8.3" width="2" height="2" fill="#4a4340"/></g><rect x="48.5" y="5.5" width="2" height="2" fill="#fff"/><rect x="43" y="14" width="13" height="11" fill="#1e1916"/><rect x="43.8" y="14.8" width="11.4" height="9.4" fill="#fff"/><g class="blink d2"><rect x="47" y="17" width="1" height="1" fill="#e3524a"/><rect x="51" y="17" width="1" height="1" fill="#e3524a"/><rect x="48" y="18" width="1" height="1" fill="#e3524a"/><rect x="50" y="18" width="1" height="1" fill="#e3524a"/><rect x="49" y="19" width="1" height="1" fill="#e3524a"/><rect x="48" y="20" width="1" height="1" fill="#e3524a"/><rect x="50" y="20" width="1" height="1" fill="#e3524a"/><rect x="47" y="21" width="1" height="1" fill="#e3524a"/><rect x="51" y="21" width="1" height="1" fill="#e3524a"/></g><rect x="57" y="1" width="13" height="11" fill="#1e1916"/><rect x="57.8" y="1.8" width="11.4" height="9.4" fill="#fff"/><g class="blink "><rect x="61" y="4" width="1" height="1" fill="#e3524a"/><rect x="65" y="4" width="1" height="1" fill="#e3524a"/><rect x="62" y="5" width="1" height="1" fill="#e3524a"/><rect x="64" y="5" width="1" height="1" fill="#e3524a"/><rect x="63" y="6" width="1" height="1" fill="#e3524a"/><rect x="62" y="7" width="1" height="1" fill="#e3524a"/><rect x="64" y="7" width="1" height="1" fill="#e3524a"/><rect x="61" y="8" width="1" height="1" fill="#e3524a"/><rect x="65" y="8" width="1" height="1" fill="#e3524a"/></g><rect x="57" y="14" width="13" height="11" fill="#1e1916"/><rect x="57.8" y="14.8" width="11.4" height="9.4" fill="#fff"/><g class="fa"><rect x="62.5" y="15.5" width="2" height="8" fill="#4a4340"/><rect x="59.5" y="18.5" width="8" height="2" fill="#4a4340"/><rect x="60.8" y="16.8" width="5.4" height="5.4" fill="#4a4340"/></g><g class="fb"><rect x="60.5" y="16.5" width="6" height="6" fill="#4a4340"/><rect x="59.7" y="15.7" width="2" height="2" fill="#4a4340"/><rect x="65.3" y="15.7" width="2" height="2" fill="#4a4340"/><rect x="59.7" y="21.3" width="2" height="2" fill="#4a4340"/><rect x="65.3" y="21.3" width="2" height="2" fill="#4a4340"/></g><rect x="62.5" y="18.5" width="2" height="2" fill="#fff"/></svg><div class="why-t"><h3>자동화를 관리하는 일이 또 생깁니다</h3><p>자동화 10개를 만들었더니 10개를 관리해야 해서 더 힘들어집니다.</p></div></li>
+      <li><svg class="scn" viewBox="0 0 72 26" preserveAspectRatio="xMidYMax meet" aria-hidden="true" shape-rendering="crispEdges"><g transform="translate(3 10)"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><g class="look"><rect x="4" y="4" width="1" height="1" fill="#1e1916"/><rect x="7" y="4" width="1" height="1" fill="#1e1916"/></g><rect x="5" y="6.2" width="2" height="0.7" fill="#1e1916"/></g><rect x="20" y="9" width="22" height="14" fill="#1e1916"/><rect x="20.8" y="9.8" width="20.4" height="12.4" fill="#fff"/><rect x="20.8" y="9.8" width="6" height="12.4" fill="#FF7E5F"/><rect x="28.5" y="11.4" width="10" height="1.8" fill="#1e1916"/><rect x="28.5" y="15" width="11" height="0.9" fill="#c7c0b2"/><rect x="28.5" y="17" width="9" height="0.9" fill="#c7c0b2"/><rect x="28.5" y="19" width="10" height="0.9" fill="#c7c0b2"/><text x="31" y="6" font-size="3.4" font-weight="800" text-anchor="middle" fill="#1e1916">바뀐 업무</text><rect x="43.4" y="15.4" width="3" height="1" fill="#8d867a"/><rect x="46.4" y="15.4" width="0" height="1" fill="#8d867a"/><rect x="48" y="9" width="22" height="14" fill="#1e1916"/><rect x="48.8" y="9.8" width="20.4" height="12.4" fill="#fff"/><rect x="48.8" y="9.8" width="20.4" height="2.6" fill="#8d867a"/><rect x="51" y="14.2" width="16" height="0.9" fill="#c7c0b2"/><rect x="51" y="16.2" width="13" height="0.9" fill="#c7c0b2"/><rect x="51" y="18.2" width="15" height="0.9" fill="#c7c0b2"/><rect x="51" y="20.2" width="10" height="0.9" fill="#c7c0b2"/><text x="59" y="6" font-size="3.4" font-weight="800" text-anchor="middle" fill="#1e1916">옛 설정 그대로</text><g class="blink"><rect x="55.5" y="12.5" width="1.5" height="1.5" fill="#e3524a"/><rect x="61.5" y="12.5" width="1.5" height="1.5" fill="#e3524a"/><rect x="57" y="14" width="1.5" height="1.5" fill="#e3524a"/><rect x="60" y="14" width="1.5" height="1.5" fill="#e3524a"/><rect x="58.5" y="15.5" width="1.5" height="1.5" fill="#e3524a"/><rect x="57" y="17" width="1.5" height="1.5" fill="#e3524a"/><rect x="60" y="17" width="1.5" height="1.5" fill="#e3524a"/><rect x="55.5" y="18.5" width="1.5" height="1.5" fill="#e3524a"/><rect x="61.5" y="18.5" width="1.5" height="1.5" fill="#e3524a"/></g></svg><div class="why-t"><h3>업무가 바뀌어도 자동화는 그대로입니다</h3><p>양식이나 순서가 바뀔 때마다 자동화를 하나하나 다시 고쳐야 합니다.</p></div></li>
+      <li><svg class="scn" viewBox="0 0 72 26" preserveAspectRatio="xMidYMax meet" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="8" width="13" height="11" fill="#1e1916"/><rect x="3.8" y="8.8" width="11.4" height="9.4" fill="#fff"/><g class="fa"><rect x="8.5" y="9.5" width="2" height="8" fill="#4a4340"/><rect x="5.5" y="12.5" width="8" height="2" fill="#4a4340"/><rect x="6.8" y="10.8" width="5.4" height="5.4" fill="#4a4340"/></g><g class="fb"><rect x="6.5" y="10.5" width="6" height="6" fill="#4a4340"/><rect x="5.7" y="9.7" width="2" height="2" fill="#4a4340"/><rect x="11.3" y="9.7" width="2" height="2" fill="#4a4340"/><rect x="5.7" y="15.3" width="2" height="2" fill="#4a4340"/><rect x="11.3" y="15.3" width="2" height="2" fill="#4a4340"/></g><rect x="8.5" y="12.5" width="2" height="2" fill="#fff"/><rect x="56" y="8" width="13" height="11" fill="#1e1916"/><rect x="56.8" y="8.8" width="11.4" height="9.4" fill="#fff"/><g class="fa"><rect x="61.5" y="9.5" width="2" height="8" fill="#4a4340"/><rect x="58.5" y="12.5" width="8" height="2" fill="#4a4340"/><rect x="59.8" y="10.8" width="5.4" height="5.4" fill="#4a4340"/></g><g class="fb"><rect x="59.5" y="10.5" width="6" height="6" fill="#4a4340"/><rect x="58.7" y="9.7" width="2" height="2" fill="#4a4340"/><rect x="64.3" y="9.7" width="2" height="2" fill="#4a4340"/><rect x="58.7" y="15.3" width="2" height="2" fill="#4a4340"/><rect x="64.3" y="15.3" width="2" height="2" fill="#4a4340"/></g><rect x="61.5" y="12.5" width="2" height="2" fill="#fff"/><rect x="18" y="24" width="2" height="1" fill="#c7c0b2"/><rect x="22" y="24" width="2" height="1" fill="#c7c0b2"/><rect x="26" y="24" width="2" height="1" fill="#c7c0b2"/><rect x="30" y="24" width="2" height="1" fill="#c7c0b2"/><rect x="34" y="24" width="2" height="1" fill="#c7c0b2"/><rect x="38" y="24" width="2" height="1" fill="#c7c0b2"/><rect x="42" y="24" width="2" height="1" fill="#c7c0b2"/><rect x="46" y="24" width="2" height="1" fill="#c7c0b2"/><rect x="50" y="24" width="2" height="1" fill="#c7c0b2"/><g transform="translate(28 10)"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><rect x="4" y="4" width="1" height="1" fill="#1e1916"/><rect x="7" y="4" width="1" height="1" fill="#1e1916"/><rect x="5" y="6.2" width="2" height="0.7" fill="#1e1916"/><rect x="3.4" y="3.1" width="1.2" height="0.6" fill="#1e1916"/><rect x="7.4" y="3.1" width="1.2" height="0.6" fill="#1e1916"/><g class="tear"><rect x="4" y="5" width="1" height="1.4" fill="#5fb0e5"/></g><g class="tear d1"><rect x="7" y="5" width="1" height="1.4" fill="#5fb0e5"/></g></g><g class="carry"><rect x="24" y="10" width="7" height="8" fill="#1e1916"/><rect x="24.8" y="10.8" width="5.4" height="6.4" fill="#fff"/><rect x="25.6" y="12" width="4" height="0.9" fill="#c7c0b2"/><rect x="25.6" y="14" width="3" height="0.9" fill="#c7c0b2"/><rect x="25.6" y="16" width="4" height="0.9" fill="#c7c0b2"/></g></svg><div class="why-t"><h3>자동화끼리 이어지지 않습니다</h3><p>한 자동화의 결과를 다음 자동화로 옮기는 일은 여전히 사람이 합니다.</p></div></li>
+      <li><svg class="scn" viewBox="0 0 72 26" preserveAspectRatio="xMidYMax meet" aria-hidden="true" shape-rendering="crispEdges"><g transform="translate(30 10)"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><g class="look"><rect x="4" y="4" width="1" height="1" fill="#1e1916"/><rect x="7" y="4" width="1" height="1" fill="#1e1916"/></g><rect x="5" y="6.2" width="2" height="0.7" fill="#1e1916"/></g><g class="bob"><rect x="34.5" y="2" width="1" height="1" fill="#FF7E5F"/><rect x="35.5" y="2" width="1" height="1" fill="#FF7E5F"/><rect x="36.5" y="2" width="1" height="1" fill="#FF7E5F"/><rect x="36.5" y="3" width="1" height="1" fill="#FF7E5F"/><rect x="35.5" y="4" width="1" height="1" fill="#FF7E5F"/><rect x="36.5" y="4" width="1" height="1" fill="#FF7E5F"/><rect x="35.5" y="5" width="1" height="1" fill="#FF7E5F"/><rect x="35.5" y="7" width="1" height="1" fill="#FF7E5F"/></g><g class="jit"><rect x="4" y="3" width="11" height="7" fill="#1e1916"/><rect x="4.8" y="3.8" width="9.4" height="5.4" fill="#fff"/><rect x="5" y="4" width="1" height="1" fill="#1e1916"/><rect x="13" y="4" width="1" height="1" fill="#1e1916"/><rect x="6" y="4.7" width="1" height="1" fill="#1e1916"/><rect x="12" y="4.7" width="1" height="1" fill="#1e1916"/><rect x="7" y="5.4" width="1" height="1" fill="#1e1916"/><rect x="11" y="5.4" width="1" height="1" fill="#1e1916"/><rect x="8" y="6.1" width="1" height="1" fill="#1e1916"/><rect x="10" y="6.1" width="1" height="1" fill="#1e1916"/><rect x="8.5" y="6.6" width="2" height="1" fill="#1e1916"/></g><rect x="14" y="18" width="4" height="1.5" fill="#f2b84b"/><rect x="14" y="19" width="10" height="6" fill="#f2b84b"/><rect x="14" y="20.6" width="10" height="0.7" fill="#d9982b"/><g class="jit d1"><rect x="48" y="3" width="13" height="7" fill="#1e1916"/><rect x="48.8" y="3.8" width="11.4" height="5.4" fill="#fff"/><rect x="49" y="10" width="2" height="1" fill="#1e1916"/><rect x="50" y="5" width="9" height="0.9" fill="#c7c0b2"/><rect x="50" y="7" width="6" height="0.9" fill="#c7c0b2"/></g><rect x="56" y="13" width="14" height="12" fill="#1e1916"/><rect x="56.8" y="13.8" width="12.4" height="10.4" fill="#fff"/><rect x="56.8" y="13.8" width="12.4" height="2" fill="#8d867a"/><rect x="57.6" y="14.3" width="1" height="1" fill="#fff"/><rect x="59.3" y="14.3" width="1" height="1" fill="#fff"/><rect x="61" y="14.3" width="1" height="1" fill="#fff"/><rect x="59" y="18" width="8" height="0.9" fill="#c7c0b2"/><rect x="59" y="20" width="5" height="0.9" fill="#c7c0b2"/><g class="blink"><rect x="19" y="9.5" width="0.8" height="0.8" fill="#e3524a"/><rect x="22.2" y="9.5" width="0.8" height="0.8" fill="#e3524a"/><rect x="19.8" y="10.3" width="0.8" height="0.8" fill="#e3524a"/><rect x="21.4" y="10.3" width="0.8" height="0.8" fill="#e3524a"/><rect x="20.6" y="11.1" width="0.8" height="0.8" fill="#e3524a"/><rect x="19.8" y="11.9" width="0.8" height="0.8" fill="#e3524a"/><rect x="21.4" y="11.9" width="0.8" height="0.8" fill="#e3524a"/><rect x="19" y="12.7" width="0.8" height="0.8" fill="#e3524a"/><rect x="22.2" y="12.7" width="0.8" height="0.8" fill="#e3524a"/></g><g class="blink d1"><rect x="64" y="4.5" width="0.8" height="0.8" fill="#e3524a"/><rect x="67.2" y="4.5" width="0.8" height="0.8" fill="#e3524a"/><rect x="64.8" y="5.3" width="0.8" height="0.8" fill="#e3524a"/><rect x="66.4" y="5.3" width="0.8" height="0.8" fill="#e3524a"/><rect x="65.6" y="6.1" width="0.8" height="0.8" fill="#e3524a"/><rect x="64.8" y="6.9" width="0.8" height="0.8" fill="#e3524a"/><rect x="66.4" y="6.9" width="0.8" height="0.8" fill="#e3524a"/><rect x="64" y="7.7" width="0.8" height="0.8" fill="#e3524a"/><rect x="67.2" y="7.7" width="0.8" height="0.8" fill="#e3524a"/></g></svg><div class="why-t"><h3>한눈에 볼 곳이 없습니다</h3><p>결과가 메일·메신저·파일에 흩어져 무엇이 돌았고 멈췄는지 알기 어렵습니다.</p></div></li>
+    </ol></div>
+      <button type="button" class="pk-b pk-prev" data-go="-1" aria-label="이전 이유">←</button><button type="button" class="pk-b pk-next" data-go="1" aria-label="다음 이유">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- [2] AI 시스템을 만들면 달라지는 점 (_source/sys-scenes.py) -->
+<section class="sec sec-line" id="system" aria-labelledby="sys-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="n">02</span> / AI 시스템</p>
+      <h2 id="sys-h">AI 시스템을 만들면 달라집니다</h2>
+    </div>
+    <ul class="gain">
+      <li><svg class="scn" viewBox="0 0 72 26" preserveAspectRatio="xMidYMax meet" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="2" width="4" height="1.5" fill="#f2b84b"/><rect x="4" y="3" width="10" height="6" fill="#f2b84b"/><rect x="4" y="4.6" width="10" height="0.7" fill="#d9982b"/><text x="9" y="12.4" font-size="2.8" font-weight="800" text-anchor="middle" fill="#1e1916">로컬 폴더</text><rect x="3.5" y="15" width="11" height="7" fill="#1e1916"/><rect x="4.3" y="15.8" width="9.4" height="5.4" fill="#fff"/><rect x="4.5" y="16" width="1" height="1" fill="#1e1916"/><rect x="12.5" y="16" width="1" height="1" fill="#1e1916"/><rect x="5.5" y="16.7" width="1" height="1" fill="#1e1916"/><rect x="11.5" y="16.7" width="1" height="1" fill="#1e1916"/><rect x="6.5" y="17.4" width="1" height="1" fill="#1e1916"/><rect x="10.5" y="17.4" width="1" height="1" fill="#1e1916"/><rect x="7.5" y="18.1" width="1" height="1" fill="#1e1916"/><rect x="9.5" y="18.1" width="1" height="1" fill="#1e1916"/><rect x="8" y="18.6" width="2" height="1" fill="#1e1916"/><text x="9" y="25.2" font-size="2.8" font-weight="800" text-anchor="middle" fill="#1e1916">메일</text><rect x="61" y="1.4" width="1" height="1.1" fill="#34a853"/><rect x="62" y="1.4" width="1" height="1.1" fill="#fbbc04"/><rect x="63" y="1.4" width="1" height="1.1" fill="#fbbc04"/><rect x="60" y="2.5" width="1" height="1.1" fill="#34a853"/><rect x="61" y="2.5" width="1" height="1.1" fill="#34a853"/><rect x="62" y="2.5" width="1" height="1.1" fill="#fbbc04"/><rect x="63" y="2.5" width="1" height="1.1" fill="#fbbc04"/><rect x="64" y="2.5" width="1" height="1.1" fill="#fbbc04"/><rect x="59" y="3.6" width="1" height="1.1" fill="#34a853"/><rect x="60" y="3.6" width="1" height="1.1" fill="#34a853"/><rect x="61" y="3.6" width="1" height="1.1" fill="#34a853"/><rect x="63" y="3.6" width="1" height="1.1" fill="#fbbc04"/><rect x="64" y="3.6" width="1" height="1.1" fill="#fbbc04"/><rect x="65" y="3.6" width="1" height="1.1" fill="#fbbc04"/><rect x="58" y="4.7" width="1" height="1.1" fill="#34a853"/><rect x="59" y="4.7" width="1" height="1.1" fill="#34a853"/><rect x="60" y="4.7" width="1" height="1.1" fill="#34a853"/><rect x="64" y="4.7" width="1" height="1.1" fill="#fbbc04"/><rect x="65" y="4.7" width="1" height="1.1" fill="#fbbc04"/><rect x="66" y="4.7" width="1" height="1.1" fill="#fbbc04"/><rect x="57" y="5.8" width="1" height="1.1" fill="#34a853"/><rect x="58" y="5.8" width="1" height="1.1" fill="#34a853"/><rect x="59" y="5.8" width="1" height="1.1" fill="#34a853"/><rect x="60" y="5.8" width="1" height="1.1" fill="#4285f4"/><rect x="61" y="5.8" width="1" height="1.1" fill="#4285f4"/><rect x="62" y="5.8" width="1" height="1.1" fill="#4285f4"/><rect x="63" y="5.8" width="1" height="1.1" fill="#4285f4"/><rect x="64" y="5.8" width="1" height="1.1" fill="#4285f4"/><rect x="65" y="5.8" width="1" height="1.1" fill="#4285f4"/><rect x="66" y="5.8" width="1" height="1.1" fill="#4285f4"/><rect x="67" y="5.8" width="1" height="1.1" fill="#fbbc04"/><rect x="58" y="6.9" width="1" height="1.1" fill="#34a853"/><rect x="59" y="6.9" width="1" height="1.1" fill="#4285f4"/><rect x="60" y="6.9" width="1" height="1.1" fill="#4285f4"/><rect x="61" y="6.9" width="1" height="1.1" fill="#4285f4"/><rect x="62" y="6.9" width="1" height="1.1" fill="#4285f4"/><rect x="63" y="6.9" width="1" height="1.1" fill="#4285f4"/><rect x="64" y="6.9" width="1" height="1.1" fill="#4285f4"/><rect x="65" y="6.9" width="1" height="1.1" fill="#4285f4"/><rect x="66" y="6.9" width="1" height="1.1" fill="#4285f4"/><text x="62.5" y="11.4" font-size="2.8" font-weight="800" text-anchor="middle" fill="#1e1916">드라이브</text><rect x="57" y="13.9" width="11" height="10" fill="#1e1916"/><rect x="57.8" y="14.7" width="9.4" height="8.4" fill="#fff"/><rect x="57.8" y="14.7" width="9.4" height="2" fill="#e3524a"/><rect x="59" y="17.9" width="1.4" height="1.4" fill="#c7c0b2"/><rect x="59" y="20.3" width="1.4" height="1.4" fill="#c7c0b2"/><rect x="61.6" y="17.9" width="1.4" height="1.4" fill="#FF7E5F"/><rect x="61.6" y="20.3" width="1.4" height="1.4" fill="#c7c0b2"/><rect x="64.2" y="17.9" width="1.4" height="1.4" fill="#c7c0b2"/><rect x="64.2" y="20.3" width="1.4" height="1.4" fill="#c7c0b2"/><rect x="16.6" y="4.2" width="3.4" height="3.4" fill="#1e1916"/><rect x="15.2" y="4.8" width="1.4" height="0.8" fill="#8d867a"/><rect x="15.2" y="6.2" width="1.4" height="0.8" fill="#8d867a"/><rect x="20" y="5.4" width="3" height="1" fill="#FF7E5F"/><rect x="22" y="5.4" width="1" height="8.1" fill="#FF7E5F"/><rect x="23" y="12.5" width="5" height="1" fill="#FF7E5F"/><rect x="16.6" y="17.2" width="3.4" height="3.4" fill="#1e1916"/><rect x="15.2" y="17.8" width="1.4" height="0.8" fill="#8d867a"/><rect x="15.2" y="19.2" width="1.4" height="0.8" fill="#8d867a"/><rect x="20" y="18.4" width="3" height="1" fill="#FF7E5F"/><rect x="22" y="12.5" width="1" height="6.9" fill="#FF7E5F"/><rect x="23" y="12.5" width="5" height="1" fill="#FF7E5F"/><rect x="52" y="4.2" width="3.4" height="3.4" fill="#1e1916"/><rect x="55.4" y="4.8" width="1.4" height="0.8" fill="#8d867a"/><rect x="55.4" y="6.2" width="1.4" height="0.8" fill="#8d867a"/><rect x="49" y="5.4" width="3" height="1" fill="#FF7E5F"/><rect x="49" y="5.4" width="1" height="8.1" fill="#FF7E5F"/><rect x="44" y="12.5" width="5" height="1" fill="#FF7E5F"/><rect x="52" y="17.2" width="3.4" height="3.4" fill="#1e1916"/><rect x="55.4" y="17.8" width="1.4" height="0.8" fill="#8d867a"/><rect x="55.4" y="19.2" width="1.4" height="0.8" fill="#8d867a"/><rect x="49" y="18.4" width="3" height="1" fill="#FF7E5F"/><rect x="49" y="12.5" width="1" height="6.9" fill="#FF7E5F"/><rect x="44" y="12.5" width="5" height="1" fill="#FF7E5F"/><g transform="translate(0 -8.2)"><g transform="translate(28 17.7)"><rect x="3" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="5" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="10" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="12" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="2" y="0" width="12" height="6.66667" fill="#D97757"/><rect x="0" y="3.33333" width="2" height="1.66667" fill="#D97757"/><rect x="14" y="3.33333" width="2" height="1.66667" fill="#D97757"/><rect x="4" y="1.66667" width="1" height="1.66667" fill="#1e1916"/><rect x="11" y="1.66667" width="1" height="1.66667" fill="#1e1916"/></g></g><g class="p2"><rect x="35.6" y="3.6" width="1" height="3" fill="#FF7E5F"/><rect x="34.6" y="4.6" width="3" height="1" fill="#FF7E5F"/></g><g class="p3"><rect x="38.4" y="20" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="37.5" y="20.9" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="38.4" y="20.9" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="33" y="21.8" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="36.6" y="21.8" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="37.5" y="21.8" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="33" y="22.7" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="33.9" y="22.7" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="35.7" y="22.7" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="36.6" y="22.7" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="33.9" y="23.6" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="34.8" y="23.6" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="35.7" y="23.6" width="0.9" height="0.9" fill="#FF7E5F"/><rect x="34.8" y="24.5" width="0.9" height="0.9" fill="#FF7E5F"/></g></svg><h3>필요한 데이터에 바로 접근하니, 작업이 끊기지 않습니다</h3></li>
+      <li><svg class="scn" viewBox="0 0 72 26" preserveAspectRatio="xMidYMax meet" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="20" width="72" height="1" fill="#1e1916"/><rect x="0" y="21" width="72" height="5" fill="#e5b8a8"/><rect x="9" y="20" width="14" height="6" fill="#1e1916"/><text x="16" y="24.4" font-size="2.9" font-weight="800" text-anchor="middle" fill="#FF7E5F">옛 양식</text><rect x="30" y="20" width="14" height="6" fill="#1e1916"/><text x="37" y="24.4" font-size="2.9" font-weight="800" text-anchor="middle" fill="#FF7E5F">중복 발송</text><g class="run"><g class="leap"><g transform="translate(0 -5.95)"><g transform="translate(47 17.7)"><rect x="3" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="5" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="10" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="12" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="2" y="0" width="12" height="6.66667" fill="#D97757"/><rect x="0" y="3.33333" width="2" height="1.66667" fill="#D97757"/><rect x="14" y="3.33333" width="2" height="1.66667" fill="#D97757"/><rect x="4" y="1.66667" width="1" height="1.66667" fill="#1e1916"/><rect x="11" y="1.66667" width="1" height="1.66667" fill="#1e1916"/></g></g><rect x="60.6" y="6.2" width="7.4" height="9" fill="#1e1916"/><rect x="61.3" y="6.9" width="6" height="7.6" fill="#fff"/><rect x="62" y="8" width="4.6" height="0.9" fill="#FF7E5F"/><rect x="62" y="10" width="4.6" height="0.9" fill="#c7c0b2"/><rect x="62" y="11.8" width="3.2" height="0.9" fill="#c7c0b2"/></g></g><g class="p3"><rect x="57" y="2.4" width="1" height="3" fill="#FF7E5F"/><rect x="56" y="3.4" width="3" height="1" fill="#FF7E5F"/><rect x="66.5" y="0" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="65.75" y="0.75" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="66.5" y="0.75" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="62" y="1.5" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="65" y="1.5" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="65.75" y="1.5" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="62" y="2.25" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="62.75" y="2.25" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="64.25" y="2.25" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="65" y="2.25" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="62.75" y="3" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="63.5" y="3" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="64.25" y="3" width="0.75" height="0.75" fill="#FF7E5F"/><rect x="63.5" y="3.75" width="0.75" height="0.75" fill="#FF7E5F"/></g></svg><h3>내가 일하는 방식을 이해하고, 알아서 실수를 피합니다</h3></li>
+      <li><svg class="scn" viewBox="0 0 72 26" preserveAspectRatio="xMidYMax meet" aria-hidden="true" shape-rendering="crispEdges"><g transform="translate(1 10)"><g class="hop"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><rect x="4" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="7" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="4.5" y="6" width="3" height="1" fill="#e3524a"/></g></g><rect x="15" y="4" width="14" height="19" fill="#1e1916"/><rect x="15.8" y="4.8" width="12.4" height="17.4" fill="#fff"/><rect x="15.8" y="4.8" width="12.4" height="5" fill="#FF7E5F"/><text x="22" y="8.5" font-size="3.2" font-weight="800" text-anchor="middle" fill="#1e1916">지침</text><rect x="17.6" y="12.4" width="8.8" height="0.9" fill="#c7c0b2"/><rect x="17.6" y="14.7" width="6.4" height="0.9" fill="#c7c0b2"/><rect x="17.6" y="17" width="8.8" height="0.9" fill="#c7c0b2"/><rect x="17.6" y="19.3" width="5" height="0.9" fill="#c7c0b2"/><g class="p1"><rect x="25.4" y="1" width="7" height="5" fill="#1e1916"/><text x="28.9" y="4.7" font-size="2.6" font-weight="800" text-anchor="middle" fill="#fff">NEW</text></g><rect x="29" y="12.4" width="5" height="1" fill="#1e1916"/><rect x="33.4" y="3.8" width="1" height="18.2" fill="#1e1916"/><rect x="34.4" y="3.8" width="3" height="1" fill="#1e1916"/><rect x="34.4" y="12.4" width="3" height="1" fill="#1e1916"/><rect x="34.4" y="21" width="3" height="1" fill="#1e1916"/><rect x="37.4" y="0.6" width="23" height="7.4" fill="#1e1916"/><rect x="38.1" y="1.3" width="21.6" height="6" fill="#fff"/><text x="52.4" y="5.5" font-size="3" font-weight="800" text-anchor="middle" fill="#1e1916">견적서</text><g class="fa"><g transform="translate(38.9 1.5)"><g transform="scale(.7)"><rect x="3" y="0" width="2" height="8" fill="#FF7E5F"/><rect x="0" y="3" width="8" height="2" fill="#FF7E5F"/><rect x="1.3" y="1.3" width="5.4" height="5.4" fill="#FF7E5F"/></g></g></g><g class="fb"><g transform="translate(38.9 1.5)"><g transform="scale(.7)"><rect x="1" y="1" width="6" height="6" fill="#FF7E5F"/><rect x="0.2" y="0.2" width="2" height="2" fill="#FF7E5F"/><rect x="5.8" y="0.2" width="2" height="2" fill="#FF7E5F"/><rect x="0.2" y="5.8" width="2" height="2" fill="#FF7E5F"/><rect x="5.8" y="5.8" width="2" height="2" fill="#FF7E5F"/></g></g></g><rect x="41" y="3.6" width="1.4" height="1.4" fill="#fff"/><g class="old"><rect x="38.4" y="1.4" width="7" height="5.8" fill="#fff"/><g class=""><g transform="translate(38.9 1.5)"><g transform="scale(.7)"><rect x="3" y="0" width="2" height="8" fill="#c7c0b2"/><rect x="0" y="3" width="8" height="2" fill="#c7c0b2"/><rect x="1.3" y="1.3" width="5.4" height="5.4" fill="#c7c0b2"/></g></g></g><g class=""><g transform="translate(38.9 1.5)"><g transform="scale(.7)"><rect x="1" y="1" width="6" height="6" fill="#c7c0b2"/><rect x="0.2" y="0.2" width="2" height="2" fill="#c7c0b2"/><rect x="5.8" y="0.2" width="2" height="2" fill="#c7c0b2"/><rect x="0.2" y="5.8" width="2" height="2" fill="#c7c0b2"/><rect x="5.8" y="5.8" width="2" height="2" fill="#c7c0b2"/></g></g></g><rect x="41" y="3.6" width="1.4" height="1.4" fill="#fff"/></g><g class="p2"><rect x="62" y="0.6" width="7.4" height="7.4" fill="#FF7E5F"/><rect x="67.6" y="2.4" width="0.75" height="0.75" fill="#fff"/><rect x="66.85" y="3.15" width="0.75" height="0.75" fill="#fff"/><rect x="67.6" y="3.15" width="0.75" height="0.75" fill="#fff"/><rect x="63.1" y="3.9" width="0.75" height="0.75" fill="#fff"/><rect x="66.1" y="3.9" width="0.75" height="0.75" fill="#fff"/><rect x="66.85" y="3.9" width="0.75" height="0.75" fill="#fff"/><rect x="63.1" y="4.65" width="0.75" height="0.75" fill="#fff"/><rect x="63.85" y="4.65" width="0.75" height="0.75" fill="#fff"/><rect x="65.35" y="4.65" width="0.75" height="0.75" fill="#fff"/><rect x="66.1" y="4.65" width="0.75" height="0.75" fill="#fff"/><rect x="63.85" y="5.4" width="0.75" height="0.75" fill="#fff"/><rect x="64.6" y="5.4" width="0.75" height="0.75" fill="#fff"/><rect x="65.35" y="5.4" width="0.75" height="0.75" fill="#fff"/><rect x="64.6" y="6.15" width="0.75" height="0.75" fill="#fff"/></g><rect x="37.4" y="9.2" width="23" height="7.4" fill="#1e1916"/><rect x="38.1" y="9.9" width="21.6" height="6" fill="#fff"/><text x="52.4" y="14.1" font-size="3" font-weight="800" text-anchor="middle" fill="#1e1916">보고서</text><g class="fa"><g transform="translate(38.9 10.1)"><g transform="scale(.7)"><rect x="3" y="0" width="2" height="8" fill="#FF7E5F"/><rect x="0" y="3" width="8" height="2" fill="#FF7E5F"/><rect x="1.3" y="1.3" width="5.4" height="5.4" fill="#FF7E5F"/></g></g></g><g class="fb"><g transform="translate(38.9 10.1)"><g transform="scale(.7)"><rect x="1" y="1" width="6" height="6" fill="#FF7E5F"/><rect x="0.2" y="0.2" width="2" height="2" fill="#FF7E5F"/><rect x="5.8" y="0.2" width="2" height="2" fill="#FF7E5F"/><rect x="0.2" y="5.8" width="2" height="2" fill="#FF7E5F"/><rect x="5.8" y="5.8" width="2" height="2" fill="#FF7E5F"/></g></g></g><rect x="41" y="12.2" width="1.4" height="1.4" fill="#fff"/><g class="old"><rect x="38.4" y="10" width="7" height="5.8" fill="#fff"/><g class=""><g transform="translate(38.9 10.1)"><g transform="scale(.7)"><rect x="3" y="0" width="2" height="8" fill="#c7c0b2"/><rect x="0" y="3" width="8" height="2" fill="#c7c0b2"/><rect x="1.3" y="1.3" width="5.4" height="5.4" fill="#c7c0b2"/></g></g></g><g class=""><g transform="translate(38.9 10.1)"><g transform="scale(.7)"><rect x="1" y="1" width="6" height="6" fill="#c7c0b2"/><rect x="0.2" y="0.2" width="2" height="2" fill="#c7c0b2"/><rect x="5.8" y="0.2" width="2" height="2" fill="#c7c0b2"/><rect x="0.2" y="5.8" width="2" height="2" fill="#c7c0b2"/><rect x="5.8" y="5.8" width="2" height="2" fill="#c7c0b2"/></g></g></g><rect x="41" y="12.2" width="1.4" height="1.4" fill="#fff"/></g><g class="p2"><rect x="62" y="9.2" width="7.4" height="7.4" fill="#FF7E5F"/><rect x="67.6" y="11" width="0.75" height="0.75" fill="#fff"/><rect x="66.85" y="11.75" width="0.75" height="0.75" fill="#fff"/><rect x="67.6" y="11.75" width="0.75" height="0.75" fill="#fff"/><rect x="63.1" y="12.5" width="0.75" height="0.75" fill="#fff"/><rect x="66.1" y="12.5" width="0.75" height="0.75" fill="#fff"/><rect x="66.85" y="12.5" width="0.75" height="0.75" fill="#fff"/><rect x="63.1" y="13.25" width="0.75" height="0.75" fill="#fff"/><rect x="63.85" y="13.25" width="0.75" height="0.75" fill="#fff"/><rect x="65.35" y="13.25" width="0.75" height="0.75" fill="#fff"/><rect x="66.1" y="13.25" width="0.75" height="0.75" fill="#fff"/><rect x="63.85" y="14" width="0.75" height="0.75" fill="#fff"/><rect x="64.6" y="14" width="0.75" height="0.75" fill="#fff"/><rect x="65.35" y="14" width="0.75" height="0.75" fill="#fff"/><rect x="64.6" y="14.75" width="0.75" height="0.75" fill="#fff"/></g><rect x="37.4" y="17.8" width="23" height="7.4" fill="#1e1916"/><rect x="38.1" y="18.5" width="21.6" height="6" fill="#fff"/><text x="52.4" y="22.7" font-size="3" font-weight="800" text-anchor="middle" fill="#1e1916">메일 답장</text><g class="fa"><g transform="translate(38.9 18.7)"><g transform="scale(.7)"><rect x="3" y="0" width="2" height="8" fill="#FF7E5F"/><rect x="0" y="3" width="8" height="2" fill="#FF7E5F"/><rect x="1.3" y="1.3" width="5.4" height="5.4" fill="#FF7E5F"/></g></g></g><g class="fb"><g transform="translate(38.9 18.7)"><g transform="scale(.7)"><rect x="1" y="1" width="6" height="6" fill="#FF7E5F"/><rect x="0.2" y="0.2" width="2" height="2" fill="#FF7E5F"/><rect x="5.8" y="0.2" width="2" height="2" fill="#FF7E5F"/><rect x="0.2" y="5.8" width="2" height="2" fill="#FF7E5F"/><rect x="5.8" y="5.8" width="2" height="2" fill="#FF7E5F"/></g></g></g><rect x="41" y="20.8" width="1.4" height="1.4" fill="#fff"/><g class="old"><rect x="38.4" y="18.6" width="7" height="5.8" fill="#fff"/><g class=""><g transform="translate(38.9 18.7)"><g transform="scale(.7)"><rect x="3" y="0" width="2" height="8" fill="#c7c0b2"/><rect x="0" y="3" width="8" height="2" fill="#c7c0b2"/><rect x="1.3" y="1.3" width="5.4" height="5.4" fill="#c7c0b2"/></g></g></g><g class=""><g transform="translate(38.9 18.7)"><g transform="scale(.7)"><rect x="1" y="1" width="6" height="6" fill="#c7c0b2"/><rect x="0.2" y="0.2" width="2" height="2" fill="#c7c0b2"/><rect x="5.8" y="0.2" width="2" height="2" fill="#c7c0b2"/><rect x="0.2" y="5.8" width="2" height="2" fill="#c7c0b2"/><rect x="5.8" y="5.8" width="2" height="2" fill="#c7c0b2"/></g></g></g><rect x="41" y="20.8" width="1.4" height="1.4" fill="#fff"/></g><g class="p2"><rect x="62" y="17.8" width="7.4" height="7.4" fill="#FF7E5F"/><rect x="67.6" y="19.6" width="0.75" height="0.75" fill="#fff"/><rect x="66.85" y="20.35" width="0.75" height="0.75" fill="#fff"/><rect x="67.6" y="20.35" width="0.75" height="0.75" fill="#fff"/><rect x="63.1" y="21.1" width="0.75" height="0.75" fill="#fff"/><rect x="66.1" y="21.1" width="0.75" height="0.75" fill="#fff"/><rect x="66.85" y="21.1" width="0.75" height="0.75" fill="#fff"/><rect x="63.1" y="21.85" width="0.75" height="0.75" fill="#fff"/><rect x="63.85" y="21.85" width="0.75" height="0.75" fill="#fff"/><rect x="65.35" y="21.85" width="0.75" height="0.75" fill="#fff"/><rect x="66.1" y="21.85" width="0.75" height="0.75" fill="#fff"/><rect x="63.85" y="22.6" width="0.75" height="0.75" fill="#fff"/><rect x="64.6" y="22.6" width="0.75" height="0.75" fill="#fff"/><rect x="65.35" y="22.6" width="0.75" height="0.75" fill="#fff"/><rect x="64.6" y="23.35" width="0.75" height="0.75" fill="#fff"/></g></svg><h3>작업 방식이 바뀌면, 연관된 자동화도 한꺼번에 자동 업데이트됩니다</h3></li>
+    </ul>
+  </div>
+</section>
+
+<!-- [3] 만드는 6단계 -->
+<section class="sec sec-line sec-steps" id="steps" aria-labelledby="steps-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="n">03</span> / 만드는 방법</p>
+      <h2 id="steps-h">세팅할수록 강력해지는 AI 에이전트 시스템, 어떻게 만들어야 할까?</h2>
+    </div>
+    <ol class="steps">
+      <li><svg class="scn ut" viewBox="0 0 48 20" aria-hidden="true" shape-rendering="crispEdges"><g transform="translate(1 4)"><g class="hop"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><rect x="4" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="7" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="4.5" y="6" width="3" height="1" fill="#e3524a"/></g></g><rect x="15" y="1.6" width="13" height="17" fill="#1e1916"/><rect x="15.8" y="2.4" width="11.4" height="15.4" fill="#fff"/><rect x="17.6" y="3.8" width="3.4" height="3.4" fill="#FF7E5F"/><rect x="22.4" y="4.2" width="3.6" height="0.9" fill="#1e1916"/><rect x="22.4" y="6" width="2.6" height="0.9" fill="#c7c0b2"/><g class="p1"><rect x="17.6" y="9" width="8" height="0.9" fill="#c7c0b2"/></g><g class="p2"><rect x="17.6" y="11.2" width="6" height="0.9" fill="#c7c0b2"/></g><g class="p3"><rect x="17.6" y="13.4" width="8" height="0.9" fill="#c7c0b2"/><rect x="17.6" y="15.4" width="4.6" height="0.9" fill="#FF7E5F"/></g><g transform="translate(31 11.7)"><rect x="3" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="5" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="10" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="12" y="6.66667" width="1" height="1.66667" fill="#D97757"/><rect x="2" y="0" width="12" height="6.66667" fill="#D97757"/><rect x="0" y="3.33333" width="2" height="1.66667" fill="#D97757"/><rect x="14" y="3.33333" width="2" height="1.66667" fill="#D97757"/><rect x="4" y="1.66667" width="1" height="1.66667" fill="#1e1916"/><rect x="11" y="1.66667" width="1" height="1.66667" fill="#1e1916"/></g><g class="p3"><rect x="39" y="5.6" width="1" height="3" fill="#FF7E5F"/><rect x="38" y="6.6" width="3" height="1" fill="#FF7E5F"/></g></svg><div><div class="lv" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><h3><b>1</b>진짜 중요한 게 뭔지 컨텍스트 파일로 설정해요</h3><p>나에 관한 핵심 사실을 담은 컨텍스트 파일을 만듭니다.</p><p class="give">*모범 지침 예시 제공</p></div></li>
+      <li><svg class="scn ut" viewBox="0 0 48 20" aria-hidden="true" shape-rendering="crispEdges"><g transform="translate(1 4)"><g class="hop"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><rect x="4" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="7" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="4.5" y="6" width="3" height="1" fill="#e3524a"/></g></g><rect x="16" y="3" width="4" height="1.5" fill="#f2b84b"/><rect x="16" y="4" width="10" height="6" fill="#f2b84b"/><rect x="16" y="5.6" width="10" height="0.7" fill="#d9982b"/><rect x="22.4" y="1.6" width="3" height="2.4" fill="#5fb0e5"/><rect x="28" y="3" width="4" height="1.5" fill="#e8a53c"/><rect x="28" y="4" width="10" height="6" fill="#e8a53c"/><rect x="28" y="5.6" width="10" height="0.7" fill="#d9982b"/><rect x="34.4" y="1.6" width="3" height="2.4" fill="#4a4340"/><rect x="16" y="12" width="4" height="1.5" fill="#e8a53c"/><rect x="16" y="13" width="10" height="6" fill="#e8a53c"/><rect x="16" y="14.6" width="10" height="0.7" fill="#d9982b"/><rect x="22.4" y="10.6" width="3" height="2.4" fill="#4a4340"/><rect x="28" y="12" width="4" height="1.5" fill="#f2b84b"/><rect x="28" y="13" width="10" height="6" fill="#f2b84b"/><rect x="28" y="14.6" width="10" height="0.7" fill="#d9982b"/><rect x="34.4" y="10.6" width="3" height="2.4" fill="#FF7E5F"/><g class="fly" style="--x:-20px;--y:-7px"><rect x="39.6" y="9" width="6" height="1.2" fill="#1e1916"/><rect x="39.6" y="14" width="6" height="1.2" fill="#1e1916"/><rect x="38.4" y="10.2" width="1.2" height="3.8" fill="#1e1916"/><rect x="45.6" y="10.2" width="1.2" height="3.8" fill="#1e1916"/><rect x="39.6" y="10.2" width="6" height="3.8" fill="#fff"/><rect x="41" y="11.4" width="3.2" height="1.4" fill="#FF7E5F"/><rect x="45.2" y="15" width="1.4" height="1.4" fill="#1e1916"/><rect x="46.2" y="16.2" width="1.4" height="2" fill="#1e1916"/></g><g class="p3"><rect x="43" y="4" width="1" height="3" fill="#FF7E5F"/><rect x="42" y="5" width="3" height="1" fill="#FF7E5F"/></g></svg><div><div class="lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><h3><b>2</b>내 컴퓨터 속 자료를 어떻게 찾아야 할지 AI에게 알려줘요</h3><p>AI가 내 자료를 빠르게 검색할 수 있게 검색기를 만들고 쓰는 방법을 배웁니다.</p><p class="give">*속성 기반 검색기와 자체 탐색기 앱 제공</p></div></li>
+      <li><svg class="scn ut" viewBox="0 0 48 20" aria-hidden="true" shape-rendering="crispEdges"><g transform="translate(1 4)"><g class="hop"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><rect x="4" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="7" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="4.5" y="6" width="3" height="1" fill="#e3524a"/></g></g><rect x="31" y="3" width="15" height="15" fill="#1e1916"/><rect x="31.8" y="3.8" width="13.4" height="13.4" fill="#fff"/><rect x="31.8" y="3.8" width="13.4" height="2" fill="#FF7E5F"/><rect x="32.6" y="4.3" width="1" height="1" fill="#fff"/><rect x="34.3" y="4.3" width="1" height="1" fill="#fff"/><rect x="36" y="4.3" width="1" height="1" fill="#fff"/><rect x="34" y="8" width="8" height="0.9" fill="#c7c0b2"/><rect x="34" y="10" width="5" height="0.9" fill="#c7c0b2"/><rect x="28.8" y="10" width="2.4" height="5" fill="#1e1916"/><g class="plug" style="--x:-6px"><rect x="13" y="12" width="7" height="1.4" fill="#1e1916"/><rect x="20" y="10.4" width="4.4" height="4.6" fill="#FF7E5F"/><rect x="24.4" y="11.2" width="4.4" height="1" fill="#8d867a"/><rect x="24.4" y="13.2" width="4.4" height="1" fill="#8d867a"/></g><g class="p3"><rect x="27" y="5" width="1" height="3" fill="#FF7E5F"/><rect x="26" y="6" width="3" height="1" fill="#FF7E5F"/><rect x="41.2" y="12" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="40.5" y="12.7" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="41.2" y="12.7" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="37" y="13.4" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="39.8" y="13.4" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="40.5" y="13.4" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="37" y="14.1" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="37.7" y="14.1" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="39.1" y="14.1" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="39.8" y="14.1" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="37.7" y="14.8" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="38.4" y="14.8" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="39.1" y="14.8" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="38.4" y="15.5" width="0.7" height="0.7" fill="#FF7E5F"/></g></svg><div><div class="lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><h3><b>3</b>내 일에 필요한 모든 외부 도구를 연결해요</h3><p>메일, 회의록, 블로그 등을 MCP와 API로 연결합니다. 연결 방법이 없는 도구도 우회해서 연결하는 방법을 배웁니다.</p></div></li>
+      <li><svg class="scn ut" viewBox="0 0 48 20" aria-hidden="true" shape-rendering="crispEdges"><g transform="translate(1 4)"><g class="hop"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><rect x="4" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="7" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="4.5" y="6" width="3" height="1" fill="#e3524a"/></g></g><rect x="15" y="4" width="9" height="12" fill="#1e1916"/><rect x="15.8" y="4.8" width="7.4" height="10.4" fill="#fff"/><rect x="15.8" y="4.8" width="7.4" height="2.6" fill="#FF7E5F"/><rect x="17" y="9" width="5" height="0.9" fill="#c7c0b2"/><rect x="17" y="10.9" width="3.6" height="0.9" fill="#c7c0b2"/><rect x="17" y="12.8" width="5" height="0.9" fill="#c7c0b2"/><rect x="24" y="9.6" width="3" height="1" fill="#1e1916"/><rect x="26.4" y="4.6" width="1" height="11" fill="#1e1916"/><rect x="27.4" y="4.6" width="2" height="1" fill="#1e1916"/><rect x="27.4" y="14.6" width="2" height="1" fill="#1e1916"/><g class="p2"><rect x="29.4" y="1.4" width="16" height="7.4" fill="#1e1916"/><rect x="30.2" y="2.2" width="14.4" height="5.8" fill="#FF7E5F"/><rect x="32" y="3.4" width="1" height="3.4" fill="#fff"/><rect x="33" y="4" width="1" height="2.2" fill="#fff"/><rect x="34" y="4.6" width="1" height="1" fill="#fff"/><rect x="41.6" y="3.3" width="0.6" height="0.6" fill="#fff"/><rect x="41" y="3.9" width="0.6" height="0.6" fill="#fff"/><rect x="41.6" y="3.9" width="0.6" height="0.6" fill="#fff"/><rect x="38" y="4.5" width="0.6" height="0.6" fill="#fff"/><rect x="40.4" y="4.5" width="0.6" height="0.6" fill="#fff"/><rect x="41" y="4.5" width="0.6" height="0.6" fill="#fff"/><rect x="38" y="5.1" width="0.6" height="0.6" fill="#fff"/><rect x="38.6" y="5.1" width="0.6" height="0.6" fill="#fff"/><rect x="39.8" y="5.1" width="0.6" height="0.6" fill="#fff"/><rect x="40.4" y="5.1" width="0.6" height="0.6" fill="#fff"/><rect x="38.6" y="5.7" width="0.6" height="0.6" fill="#fff"/><rect x="39.2" y="5.7" width="0.6" height="0.6" fill="#fff"/><rect x="39.8" y="5.7" width="0.6" height="0.6" fill="#fff"/><rect x="39.2" y="6.3" width="0.6" height="0.6" fill="#fff"/></g><g class="p2"><rect x="29.4" y="11.2" width="16" height="7.4" fill="#1e1916"/><rect x="30.2" y="12" width="14.4" height="5.8" fill="#FF7E5F"/><rect x="32" y="13.2" width="1" height="3.4" fill="#fff"/><rect x="33" y="13.8" width="1" height="2.2" fill="#fff"/><rect x="34" y="14.4" width="1" height="1" fill="#fff"/><rect x="41.6" y="13.1" width="0.6" height="0.6" fill="#fff"/><rect x="41" y="13.7" width="0.6" height="0.6" fill="#fff"/><rect x="41.6" y="13.7" width="0.6" height="0.6" fill="#fff"/><rect x="38" y="14.3" width="0.6" height="0.6" fill="#fff"/><rect x="40.4" y="14.3" width="0.6" height="0.6" fill="#fff"/><rect x="41" y="14.3" width="0.6" height="0.6" fill="#fff"/><rect x="38" y="14.9" width="0.6" height="0.6" fill="#fff"/><rect x="38.6" y="14.9" width="0.6" height="0.6" fill="#fff"/><rect x="39.8" y="14.9" width="0.6" height="0.6" fill="#fff"/><rect x="40.4" y="14.9" width="0.6" height="0.6" fill="#fff"/><rect x="38.6" y="15.5" width="0.6" height="0.6" fill="#fff"/><rect x="39.2" y="15.5" width="0.6" height="0.6" fill="#fff"/><rect x="39.8" y="15.5" width="0.6" height="0.6" fill="#fff"/><rect x="39.2" y="16.1" width="0.6" height="0.6" fill="#fff"/></g></svg><div><div class="lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><h3><b>4</b>1, 2, 3을 기반으로 작동하는 스킬을 만들어요</h3><p>지침과 동기화되어, 낡을 걱정 없이 자동으로 업데이트되는 스킬을 만듭니다.</p></div></li>
+      <li><svg class="scn ut" viewBox="0 0 48 20" aria-hidden="true" shape-rendering="crispEdges"><g transform="translate(1 4)"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><rect x="3.5" y="4.6" width="2" height="0.6" fill="#1e1916"/><rect x="6.5" y="4.6" width="2" height="0.6" fill="#1e1916"/><rect x="5.3" y="6.2" width="1.4" height="0.6" fill="#1e1916"/></g><g class="p1"><rect x="13" y="2" width="0.7" height="0.7" fill="#8d867a"/><rect x="13.7" y="2" width="0.7" height="0.7" fill="#8d867a"/><rect x="14.4" y="2" width="0.7" height="0.7" fill="#8d867a"/><rect x="15.1" y="2" width="0.7" height="0.7" fill="#8d867a"/><rect x="14.4" y="2.7" width="0.7" height="0.7" fill="#8d867a"/><rect x="13.7" y="3.4" width="0.7" height="0.7" fill="#8d867a"/><rect x="13" y="4.1" width="0.7" height="0.7" fill="#8d867a"/><rect x="13.7" y="4.1" width="0.7" height="0.7" fill="#8d867a"/><rect x="14.4" y="4.1" width="0.7" height="0.7" fill="#8d867a"/><rect x="15.1" y="4.1" width="0.7" height="0.7" fill="#8d867a"/></g><rect x="18" y="6" width="12" height="12" fill="#1e1916"/><rect x="18.8" y="6.8" width="10.4" height="10.4" fill="#fff"/><g class="fa"><rect x="23.4" y="8.4" width="1.2" height="4.4" fill="#1e1916"/></g><g class="fb"><rect x="23.4" y="11.6" width="4" height="1.2" fill="#1e1916"/></g><rect x="23.4" y="11.6" width="1.2" height="1.2" fill="#FF7E5F"/><g class="fa"><rect x="38" y="3" width="2" height="8" fill="#FF7E5F"/><rect x="35" y="6" width="8" height="2" fill="#FF7E5F"/><rect x="36.3" y="4.3" width="5.4" height="5.4" fill="#FF7E5F"/></g><g class="fb"><rect x="36" y="4" width="6" height="6" fill="#FF7E5F"/><rect x="35.2" y="3.2" width="2" height="2" fill="#FF7E5F"/><rect x="40.8" y="3.2" width="2" height="2" fill="#FF7E5F"/><rect x="35.2" y="8.8" width="2" height="2" fill="#FF7E5F"/><rect x="40.8" y="8.8" width="2" height="2" fill="#FF7E5F"/></g><rect x="38" y="6" width="2" height="2" fill="#fff"/><g class="p3"><rect x="41.2" y="13.6" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="40.5" y="14.3" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="41.2" y="14.3" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="37" y="15" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="39.8" y="15" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="40.5" y="15" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="37" y="15.7" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="37.7" y="15.7" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="39.1" y="15.7" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="39.8" y="15.7" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="37.7" y="16.4" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="38.4" y="16.4" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="39.1" y="16.4" width="0.7" height="0.7" fill="#FF7E5F"/><rect x="38.4" y="17.1" width="0.7" height="0.7" fill="#FF7E5F"/></g></svg><div><div class="lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><h3><b>5</b>상황이 변하더라도 AI가 알아서 알아채게 만들어요</h3><p>정해 둔 시간이 되면 회의록·메일 같은 외부 도구를 바탕으로 컨텍스트 파일이 자동으로 업데이트됩니다.</p></div></li>
+      <li><svg class="scn ut" viewBox="0 0 48 20" aria-hidden="true" shape-rendering="crispEdges"><g transform="translate(1 4)"><g class="hop"><rect x="3" y="8" width="6" height="1" fill="#1e1916"/><rect x="1" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="9" width="8" height="1" fill="#1e1916"/><rect x="10" y="9" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="10" width="8" height="1" fill="#1e1916"/><rect x="10" y="10" width="1" height="1" fill="#f7c2a5"/><rect x="1" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="2" y="11" width="8" height="1" fill="#1e1916"/><rect x="10" y="11" width="1" height="1" fill="#f7c2a5"/><rect x="3" y="12" width="6" height="1" fill="#1e1916"/><rect x="3" y="13" width="2" height="3" fill="#4a4340"/><rect x="7" y="13" width="2" height="3" fill="#4a4340"/><rect x="3" y="0" width="6" height="1" fill="#1e1916"/><rect x="2" y="1" width="8" height="1" fill="#1e1916"/><rect x="1" y="2" width="10" height="1" fill="#1e1916"/><rect x="1" y="3" width="2" height="1" fill="#1e1916"/><rect x="3" y="3" width="6" height="1" fill="#f7c2a5"/><rect x="9" y="3" width="2" height="1" fill="#1e1916"/><rect x="1" y="4" width="1" height="1" fill="#1e1916"/><rect x="2" y="4" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="4" width="1" height="1" fill="#1e1916"/><rect x="0" y="5" width="2" height="1" fill="#1e1916"/><rect x="2" y="5" width="2" height="1" fill="#e3524a"/><rect x="4" y="5" width="4" height="1" fill="#f7c2a5"/><rect x="8" y="5" width="2" height="1" fill="#e3524a"/><rect x="10" y="5" width="2" height="1" fill="#1e1916"/><rect x="1" y="6" width="1" height="1" fill="#1e1916"/><rect x="2" y="6" width="8" height="1" fill="#f7c2a5"/><rect x="10" y="6" width="1" height="1" fill="#1e1916"/><rect x="0" y="7" width="2" height="1" fill="#1e1916"/><rect x="3" y="7" width="6" height="1" fill="#f7c2a5"/><rect x="10" y="7" width="2" height="1" fill="#1e1916"/><rect x="4" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="7" y="3.5" width="1" height="1.5" fill="#1e1916"/><rect x="4.5" y="6" width="3" height="1" fill="#e3524a"/></g></g><rect x="12" y="10" width="3.4" height="5.4" fill="#1e1916"/><rect x="12.7" y="10.8" width="2" height="3.4" fill="#FF7E5F"/><g class="blink d0"><rect x="18.4" y="9.4" width="1.4" height="1.4" fill="#FF7E5F"/></g><g class="blink d1"><rect x="21.4" y="8.1" width="1.4" height="1.4" fill="#FF7E5F"/></g><g class="blink d2"><rect x="24.4" y="6.8" width="1.4" height="1.4" fill="#FF7E5F"/></g><rect x="29" y="5" width="16" height="8" fill="#fff"/><rect x="32" y="2.4" width="9" height="4" fill="#fff"/><rect x="29" y="12.2" width="16" height="0.8" fill="#1e1916"/><rect x="28.2" y="6" width="0.8" height="6.4" fill="#1e1916"/><rect x="45" y="6" width="0.8" height="6.4" fill="#1e1916"/><rect x="29" y="5.2" width="3" height="0.8" fill="#1e1916"/><rect x="31.4" y="2.4" width="0.8" height="3.4" fill="#1e1916"/><rect x="32" y="1.7" width="9" height="0.8" fill="#1e1916"/><rect x="41" y="2.4" width="0.8" height="3.4" fill="#1e1916"/><rect x="41.6" y="5.2" width="3.4" height="0.8" fill="#1e1916"/><g transform="translate(32 4.4)"><rect x="0" y="0" width="4" height="1.5" fill="#FF7E5F"/><rect x="0" y="1" width="10" height="6" fill="#FF7E5F"/><rect x="0" y="2.6" width="10" height="0.7" fill="#d9982b"/></g><rect x="37.6" y="14.4" width="6" height="1.4" fill="#5b9a5b"/><rect x="36.4" y="15.6" width="8.4" height="2" fill="#5b9a5b"/><rect x="39.9" y="17.6" width="1.4" height="2" fill="#8a5a3b"/><rect x="0" y="19.4" width="48" height="0.6" fill="#8d867a"/></svg><div><div class="lv" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><h3><b>6</b>집 밖에 있어도 AI와 나 모두 참고하는 지식체계를 자동으로 업데이트해요</h3><p>세컨브레인을 커넥터로 만들어 AI와 연결하고, 집 밖에서도 읽거나 쓸 수 있게 합니다.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- [4] 완성 결과물 -->
+<section class="sec sec-line" id="out" aria-labelledby="out-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="n">04</span> / 완성 결과물</p>
+      <h2 id="out-h">강의를 끝까지 수강하면 이런 걸 만들 수 있어요</h2>
+    </div>
+    <div class="pk pk-out" role="group" aria-roledescription="캐러셀" aria-label="완성 결과물">
+      <div class="pk-view"><ol class="pk-in">
+        <li class="pk-s">
+          <div class="sub-head"><h3>내 업무 대시보드</h3><p>내 업무에 필요한 모든 내용이 한눈에 보여요.</p></div>
+          <div class="anno">
+            <div class="anno-img">
+              <img src="assets/img/dashboard-masked.webp" alt="업무 대시보드 전체 화면: 왼쪽 지표와 목표, 가운데 세컨브레인 구체, 오른쪽 메일·스킬·루틴. 메일과 목표 내용은 가렸습니다." width="3200" height="2000" loading="lazy">
+              <i class="b1" aria-hidden="true"></i><i class="b2" aria-hidden="true"></i><i class="b5" aria-hidden="true"></i><i class="b3" aria-hidden="true"></i><i class="b4" aria-hidden="true"></i>
+            </div>
+            <ol>
+              <li class="c1"><b>목표 지표</b><span>매일 트래킹해야 하는 목표와 데이터가 자동 업데이트돼요</span></li>
+              <li class="c2"><b>세컨브레인 탐색기</b><span>내 자료 폴더의 모든 지식을 한눈에 보여줘요</span></li>
+              <li class="c5"><b>메일함</b><span>따로 메일 서비스에 접속할 필요 없이 내용이 바로 보여요</span></li>
+              <li class="c3"><b>스킬</b><span>컴퓨터에 있는 스킬을 한눈에 보고 즐겨찾기하거나 실행할 수 있어요</span></li>
+              <li class="c4"><b>루틴</b><span>자동으로 돌아가고 있는 예약 작업을 모니터링할 수 있어요</span></li>
+            </ol>
+          </div>
+        </li>
+        <li class="pk-s">
+          <div class="sub-head"><h3>어디서든 불러 쓰는 세컨브레인</h3><p>클로드에서 내 작업폴더(세컨브레인)를 불러 프로젝트 진행 상황을 확인하고, 새 자료도 바로 추가할 수 있어요.</p></div>
+          <figure class="mav"><video src="assets/video/mav-call.mp4" poster="assets/img/mav-call.webp" muted playsinline loop preload="none" width="1484" height="816" data-inview aria-label="클로드 데스크톱에서 mav를 불러 프로젝트 진행 상황을 조회하고, 첨부한 대본을 세컨브레인에 자료로 추가하는 화면"></video><figcaption>*피클 같은 AI 에이전트 앱에서도 연결 적용 가능</figcaption></figure></li>
+      </ol></div>
+      <button type="button" class="pk-b pk-prev" data-go="-1" aria-label="이전 결과물">←</button><button type="button" class="pk-b pk-next" data-go="1" aria-label="다음 결과물">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- [5] 커리큘럼 -->
+<section class="sec sec-bone" id="curriculum" aria-labelledby="cur-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow eyebrow-lg"><span class="n">05</span> / 커리큘럼 · VOD 강의 · 6시간 이상 구성 · 7단원 27레슨</p>
+      <h2 id="cur-h">내 업무 자동화부터 대시보드까지</h2>
+      <p class="lead">총 6시간 이상 분량으로, 강의는 순차적으로 공개될 예정입니다.<br><b>공개한 강의는 최신 AI 수준에 맞춰 상시 업데이트됩니다.</b></p>
+    </div>
+    <div class="req">
+      <p class="req-h">수강 필수 사항</p>
+      <ul class="req-list">
+        <li><b>Claude Pro 이상 요금제</b><span>Claude Code 사용에 필요합니다</span></li>
+        <li><b>Mac 또는 Windows 컴퓨터</b><span>클로드 코드를 설치해 실습합니다</span></li>
+        <li><b>구글 계정</b><span>지메일·드라이브·캘린더 연결 실습에 씁니다</span></li>
+      </ul>
+      <p class="req-opt"><b>선택 사항</b><span>집 밖에서도 쓰려면 mav 커넥터를 올릴 Railway 호스팅 비용(월 $5 내외)이 필요합니다.</span></p>
+    </div>
+    <div class="units">
+      <article class="unit">
+        <p class="unit-eb">단원 0</p>
+        <h3>설치 및 준비</h3>
+        <p class="unit-date">1월 3일 공개예정</p>
+        <div class="les">
+        <ol class="lessons">
+          <li><span>0-1</span>클로드 코드 시작하기: 설치, 요금제, 토큰</li>
+          <li><span>0-2</span>클로드의 기본 기능 이해하고 써보기</li>
+          <li><span>0-3</span>다른 AI와 클로드 UI 비교: 차이점과 공통점</li>
+          <li><span>0-4</span>컨텍스트 창 관리하기</li>
+        </ol>
+        <p class="gain-l"><span aria-hidden="true">→</span>클로드 코드를 설치하고, 기본 기능을 쓸 수 있게 돼요</p>
+        </div>
+      </article>
+      <article class="unit">
+        <p class="unit-eb">단원 1</p>
+        <h3>AI 지침과 컨텍스트 파일 설정</h3>
+        <p class="unit-date">1월 3일 공개예정</p>
+        <div class="les">
+        <ol class="lessons">
+          <li><span>1-1</span>AGENTS.md란?</li>
+          <li><span>1-2</span>작업 폴더 구조 만들기</li>
+          <li><span>1-3</span>나를 인터뷰해 컨텍스트 파일 만들기</li>
+          <li><span>1-4</span>AI를 위한 검색기 만들기</li>
+          <li><span>1-5</span><div><em>추가 팁</em>파일을 속성 값으로 관리하는 법</div></li>
+          <li><span>1-6</span><div><em>추가 팁</em>개인정보와 권한 설정 방법</div></li>
+        </ol>
+        <p class="gain-l"><span aria-hidden="true">→</span>AI가 항상 나의 핵심 맥락을 읽고 작업하게 만들어요</p>
+        </div>
+      </article>
+      <article class="unit">
+        <p class="unit-eb">단원 2</p>
+        <h3>외부 도구 연결</h3>
+        <p class="unit-date">1월 10일 공개예정</p>
+        <div class="les">
+        <ol class="lessons">
+          <li><span>2-1</span>커넥터로 연결해보기</li>
+          <li><span>2-2</span>외부 도구를 연결하는 방법</li>
+          <li><span>2-3</span>MCP로 외부 도구 연결하기: 메일·캘린더 등</li>
+          <li><span>2-4</span>CLI, API로 연결하기</li>
+          <li><span>2-5</span>MCP도 API도 없는 사이트 연결하기</li>
+        </ol>
+        <p class="gain-l"><span aria-hidden="true">→</span>메일·캘린더·회의록 등 중요한 데이터가 모두 연결된 클로드를 만들어요</p>
+        </div>
+      </article>
+      <article class="unit">
+        <p class="unit-eb">단원 3</p>
+        <h3>낡지 않는 스킬 만들기</h3>
+        <p class="unit-date">1월 10일 공개예정</p>
+        <div class="les">
+        <ol class="lessons">
+          <li><span>3-1</span>보고서·견적서 스킬 만들기</li>
+          <li><span>3-2</span>내 반복 업무를 스킬로 만들기</li>
+          <li><span>3-3</span>컨텍스트 파일과 연결해 한꺼번에 업데이트하기</li>
+          <li><span>3-4</span>틀린 결과로 다듬기</li>
+        </ol>
+        <p class="gain-l"><span aria-hidden="true">→</span>내 업무에 사용할 수 있는 스킬을 제대로 만드는 방법을 배워요</p>
+        </div>
+      </article>
+      <article class="unit">
+        <p class="unit-eb">단원 4</p>
+        <h3>세컨브레인 자동 업데이트하기</h3>
+        <p class="unit-date">1월 17일 공개예정</p>
+        <div class="les">
+        <ol class="lessons">
+          <li><span>4-1</span>brain-daily 스킬로 세컨브레인 매일 업데이트하기</li>
+          <li><span>4-2</span>brain-check 스킬로 매주 전체 세컨브레인 점검하기</li>
+          <li><span>4-3</span><div><em>보너스</em>원격 루틴 세팅하기</div></li>
+        </ol>
+        <p class="gain-l"><span aria-hidden="true">→</span>내 지식체계(세컨브레인)가 자동으로 업데이트되게 만들어요</p>
+        </div>
+      </article>
+      <article class="unit">
+        <p class="unit-eb">단원 5</p>
+        <h3>휴대폰으로도 불러 쓰는 세컨브레인</h3>
+        <p class="unit-date">1월 17일 공개예정</p>
+        <div class="les">
+        <ol class="lessons">
+          <li><span>5-1</span>mav 커넥터로 클로드와 연결하기 (Railway)</li>
+          <li><span>5-2</span>집 밖에서 읽고 쓰기, 컴퓨터를 꺼도 업데이트하기</li>
+        </ol>
+        <p class="gain-l"><span aria-hidden="true">→</span>컴퓨터를 꺼 놔도, 집 밖에 있어도 내 세컨브레인을 조회하고 업데이트할 수 있어요</p>
+        </div>
+      </article>
+      <article class="unit">
+        <p class="unit-eb">단원 6</p>
+        <h3>내 대시보드 완성하기</h3>
+        <p class="unit-date">1월 24일 공개예정</p>
+        <div class="les">
+        <ol class="lessons">
+          <li><span>6-1</span>내 업무에 맞게 화면 정하기</li>
+          <li><span>6-2</span>지표·메일·할 일 넣기</li>
+          <li><span>6-3</span>버튼으로 스킬 실행하기</li>
+        </ol>
+        <p class="gain-l"><span aria-hidden="true">→</span>나에게 편한 방식대로 대시보드를 만들어 한눈에 모든 업무를 관리해요</p>
+        </div>
+      </article>
+      <article class="unit">
+        <p class="unit-eb">최종 미션</p>
+        <h3>내가 만든 업무 대시보드 제출</h3>
+        <p class="unit-date">2월 10일까지</p>
+        <div class="les">
+        <ol class="lessons ms">
+          <li><span>완주한 모든 분</span>챗대리의 1:1 상세 피드백, 오프라인 워크샵 초대권 증정 (27년 1분기 예정)</li>
+          <li><span>우수작 3명</span>챗대리 채널에 소개 (수강생 동의 시에만)</li>
+        </ol>
+        <p class="gain-l"><span aria-hidden="true">→</span>실제 업무에 적용할 수 있는 대시보드를 완성하고 피드백을 받아요</p>
+        </div>
+      </article>
+      <aside class="unit unit-kit">
+        <h3>수강생 제공 자료</h3>
+        <div class="kit-w">
+        <ul class="kit">
+          <li>mav 앱: 세컨브레인 탐색기 + 커넥터 기능</li>
+          <li>속성 기반 검색기 코드</li>
+          <li>대시보드 앱 템플릿</li>
+          <li>모범 지침 예시</li>
+          <li>가이드 PDF와 복사용 프롬프트</li>
+          <li>전체 강의 프롬프트 원문</li>
+        </ul>
+        <div class="sk">
+          <p class="sk-h">스킬 11종+</p>
+          <dl>
+            <div><dt>세컨브레인 스킬 4종</dt><dd>유튜브에서 공개한 my-brain 스킬의 고급 버전</dd></div>
+            <div><dt>업무용 스킬</dt><dd>일일 보고, hwpx 견적서 생성, 제안서 생성, 이미지 생성 등</dd></div>
+            <div><dt>기타 스킬</dt><dd>토큰 절감, AI 대화 내역 저장 등</dd></div>
+          </dl>
+        </div>
+        </div>
+      </aside>
+    </div>
+    <p class="cur-note">*커리큘럼은 강의 런칭 전까지 일부 변경될 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- [6] 걱정 덜기: 제공 자료와 피드백 -->
+<section class="sec sec-line" id="beta" aria-labelledby="beta-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="n">06</span> / 제공 혜택</p>
+      <h2 id="beta-h">혹시 대시보드를 만들지 못할까 봐 걱정되나요?</h2>
+    </div>
+    <div class="perks perks-3">
+      <div class="perk">
+        <p class="when">모든 수강생</p>
+        <h3>대시보드 앱 템플릿 + 검색기 코드 제공</h3>
+        <p>빈 화면에서 시작하지 않고, 템플릿에서 시작할 수 있어 보다 쉽게 만들 수 있어요.</p>
+      </div>
+      <div class="perk">
+        <p class="when">모든 수강생 대상 (1월 내)</p>
+        <h3>상시 단톡방 + 라이브 QnA 지원</h3>
+        <p>만들다가 막힌 곳이 있으면 언제든지 수강생 카톡방으로 문의해 주세요. 그래도 막힐 경우 1월 30일 라이브 피드백에서 해결해 드려요.</p>
+      </div>
+      <div class="perk">
+        <p class="when">최종 미션(대시보드 제출) 달성 시</p>
+        <h3>오프라인 워크샵 초대권 증정 (27년 1분기 예정)</h3>
+        <p>부족해 보이더라도 대시보드를 완성해 제출해 보세요. 오프라인 워크샵 개최 시 별도 비용 없이 참여하실 수 있는 초대권을 드려요.</p>
+        <p class="perk-n">*오프라인 워크샵은 27년 1분기, 서울 강남권에서 진행 예정입니다.</p>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="#apply">사전 신청하기 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- [7] 강사 -->
+<section class="sec sec-line" aria-labelledby="who-h">
+  <div class="wrap who">
+    <figure class="who-photo"><img src="assets/img/instructor.webp" alt="강사 챗대리(박진주)" width="735" height="870" loading="lazy">
+      <figcaption class="who-links">
+        <a href="https://www.youtube.com/@chatdaeri" target="_blank" rel="noopener"><b>유튜브</b><span>@chatdaeri</span></a>
+        <a href="https://blog.chatdaeri.com" target="_blank" rel="noopener"><b>뉴스레터</b><span>구독자 3,458명</span></a>
+        <a href="https://www.linkedin.com/in/chatdaeri" target="_blank" rel="noopener"><b>링크드인</b><span>chatdaeri</span></a>
+      </figcaption>
+    </figure>
+    <div class="who-body">
+      <p class="eyebrow"><span class="n">07</span> / 강사</p>
+      <h2 id="who-h">챗대리 <small>박진주 · 시너지랩스 대표</small></h2>
+      <p class="lead">실제 기업과 기관의 AX 구축 경험을 바탕으로 유지 가능한 에이전트 시스템을 알려 드려요.</p>
+      <div class="cred">
+        <section class="cred-g">
+          <h3>AX 구축</h3>
+          <p class="cred-l">LH, Coleomarketing, BK Homebrokers 등 국내 중소기업 및 공공기관, 대기업 AX 구축</p>
+        </section>
+        <section class="cred-g">
+          <h3>AX 교육</h3>
+          <p class="cred-l">명지대학교 AID 컨소시엄, 한국무역협회, W컨셉, 한국부동산마케팅협회 등 다수 기업/기관 교육 출강</p>
+        </section>
+        <section class="cred-g cred-row">
+          <h3>저서</h3>
+          <ul>
+            <li><b>《따라하면 바로 되는 AI 마케팅 자동화》</b><span>로드북</span></li>
+            <li><b>《이게 되네? 메이크 미친 자동화 36제》</b><span>골든래빗</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [8] 수강생 후기 (멤버십 페이지와 같은 원문) -->
+<section class="sec sec-reviews" id="reviews" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="n">08</span> / TESTIMONIAL</p>
+      <h2 id="rev-h">수강생 후기</h2>
+    </div>
+    <figure class="voice-one voice-xl">
+      <blockquote>AI 활용에 대한 눈을 확 뜨게 만들어주셨습니다. 지금까지 단순히 AI를 통한 자료 검색이나 물어보기, 코드의 오류 해결 정도로만 사용해왔었는데요. 이렇게 체계적으로 업무에 사용할 수 있는지 처음 알게 되었네요. 좋은 강의 감사합니다.</blockquote>
+      <figcaption>아는*님 · 인프런 강의 수강생</figcaption>
+    </figure>
+    <div class="quotes quotes-wall">
+      <figure class="quote">
+        <blockquote><p>쉽고 재미있게 잘 가르쳐주셔서 왕초보인데도 잘 따라가고 있습니다. 챕터마다 강의가 짧고 알차서 지루하지 않고 도움이 많이 됩니다.</p></blockquote>
+        <figcaption>송*철님 · 인프런 강의 수강생</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><p>강사님이 노션 강의노트도 상세하게 적어주시고, 강의 중 안되는 부분도 한명한명 다 살펴주셔서 도움이 많이 되었습니다!</p></blockquote>
+        <figcaption>인프런 챌린지 수강생</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><p>전체 구조를 한눈에 정리할 수 있어서 너무 편합니다. 개발자다 보니까 자꾸 복잡하게 보는 버릇이 있는데 1년 동안 혼자 고민하던 문제를 챗대리님 덕분에 해결해 가고 있습니다!</p></blockquote>
+        <figcaption>김*윤님 · CTO</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- [9] 수강 대상 -->
+<section class="sec sec-fit" id="fit" aria-labelledby="fit-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="n">09</span> / 수강 대상</p>
+      <h2 id="fit-h">이런 분께 추천해요</h2>
+    </div>
+    <div class="fit">
+      <div class="fit-card fit-yes">
+        <p class="fit-k">추천해요</p>
+        <ul>
+          <li>자동화를 여러 개 만들었지만 관리하는 일이 더 늘어난 분</li>
+          <li>업무가 바뀔 때마다 자동화를 다시 고치고 있는 분</li>
+          <li>보고서·견적서처럼 반복되는 내 업무를 AI에게 맡기고 싶은 분</li>
+          <li>영상 속 대시보드를 내 업무에 맞게 만들고 싶은 분</li>
+          <li>클로드 코드를 처음부터 배우고 싶은 분</li>
+        </ul>
+      </div>
+      <div class="fit-card fit-no">
+        <p class="fit-k">추천하지 않아요</p>
+        <ul>
+          <li>시스템 구축에 들일 시간이 거의 없는 분</li>
+          <li>자동화할 업무가 많지 않은 분</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [10] QnA -->
+<section class="sec sec-bone" id="qna" aria-labelledby="qna-h">
+  <div class="wrap qna">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="n">10</span> / QnA</p>
+      <h2 id="qna-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details><summary>영상 속 대시보드도 만들 수 있나요?</summary><p>네, 만들 수 있습니다. 제공하는 대시보드 앱 템플릿을 활용해 내 업무에 맞게 화면을 정하고, 연동하는 것까지 다룹니다.</p></details>
+      <details><summary>세컨브레인을 처음부터 만드는 과정이 있나요?</summary><p>네. 단원 1에서 작업 폴더, AI 지침, 컨텍스트 파일, 검색기를 만듭니다. 이후 단원에서 외부 자료를 연결하고 자동으로 업데이트하는 방법까지 이어집니다.</p></details>
+      <details><summary>검색·탐색기 코드를 받을 수 있나요?</summary><p>모든 수강생에게 속성 기반 검색기 코드, 탐색기 앱 mav, 대시보드 앱 템플릿을 드리고, 내 자료에 맞게 고칠 곳을 함께 알려 드립니다.</p></details>
+      <details><summary>무료로 공개한 mav와 무엇이 다른가요?</summary><p>무료 mav에는 커넥터 기능이 없습니다. 수강생에게 드리는 mav는 커넥터로 클로드와 연결해, 집 밖에서도 세컨브레인을 읽고 쓸 수 있습니다. 커넥터는 웹상 클라우드(Railway 계정 등)에 올려서 써야 해 호스팅 비용(월 약 $5)은 별도입니다.</p></details>
+      <details><summary>영상에서 쓴 모델과 프롬프트를 알 수 있나요?</summary><p>레슨마다 사용한 모델과 실제 입력한 프롬프트 원문을 함께 드립니다.</p></details>
+      <details><summary>Codex로도 할 수 있나요?</summary><p>이 강의는 기본적으로 클로드에 맞춘 교육과정이라 클로드를 권장드리지만, AI에 공통으로 적용되는 구조를 기반으로 진행하기에 Codex에도 적용하실 수 있습니다.</p></details>
+      <details><summary>회사 자료를 연결해도 괜찮을까요?</summary><p>개인정보 및 기밀 마스킹 후 처리하면 가능합니다. 다만, 외부망이 제한된 회사처럼 외부 연결을 완전히 막아야 하는 환경은 별도의 자동화 구축이 필요합니다.</p></details>
+      <details><summary>컴퓨터를 꺼 두어도 루틴이 돌아가나요?</summary><p>5-2 레슨에서 컴퓨터를 꺼도 세컨브레인이 업데이트되게 만듭니다. 세컨브레인을 커넥터로 연결해 두면 클라우드 예약 작업이 대신 실행됩니다. 내 컴퓨터에 있는 프로그램을 직접 쓰는 루틴은 컴퓨터가 켜져 있어야 합니다.</p></details>
+      <details><summary>세컨브레인은 만든 뒤에 어떻게 관리하나요?</summary><p>4-1 레슨에서 회의록·메일로 매일 업데이트되게 하고, 4-2 레슨에서 빠진 자료와 겹친 문서를 매주 점검합니다.</p></details>
+      <details><summary>Claude Pro만 가입했는데, 코드를 몰라도 따라갈 수 있나요?</summary><p>됩니다. ChatGPT·Claude 같은 채팅형 AI를 써 봤다면 충분합니다. 설치·요금제·권한 설정부터 단원 0에서 같이 합니다.</p></details>
+      <details><summary>Mac과 Windows 중 어느 쪽이 좋나요?</summary><p>둘 다 됩니다. 운영체제마다 다른 설치 과정은 단원 0에서 따로 보여 드립니다.</p></details>
+      <details><summary>어떤 요금제가 필요한가요?</summary><p>Claude Pro 이상 요금제가 필요합니다. 0-1 레슨에서 요금제별 차이와 토큰 사용량 확인법을 다룹니다.</p></details>
+      <details><summary>강의는 온라인으로 진행되나요?</summary><p>네. 강의는 VOD 형태로 온라인으로 오픈될 예정입니다.</p></details>
+      <details><summary>총 몇 시간인가요?</summary><p>총 6시간 이상 분량입니다.</p></details>
+      <details><summary>강의는 어떻게 공개되나요?</summary><p>1월 3일부터 순차적으로 공개합니다. 결제하면 그때까지 공개된 강의를 바로 수강하고, 이후 올라오는 강의도 추가 비용 없이 볼 수 있습니다.</p></details>
+      <details><summary>가격과 혜택은 어떻게 되나요?</summary><p>사전 신청가는 109,000원이고, 사전 신청을 하지 않으면 정가 169,000원입니다. 1월 말까지 수강 신청하신 분께는 라이브 QnA 피드백(1월 30일 예정)을, 2월 10일까지 최종 미션(대시보드 제출)을 완주하신 분께는 1:1 상세 피드백과 오프라인 워크샵 초대권(27년 1분기 예정)을 드립니다.</p></details>
+      <details><summary>사전 신청하면 어떻게 알려 주나요?</summary><p>강의 오픈(1월 3일) 때 이메일과 문자로 오픈 알림을 보내고, 할인 쿠폰도 함께 보냅니다. 챗대리 뉴스레터는 원하는 분만 선택해 구독할 수 있고, 메일 아래의 구독 해지 링크로 언제든 해지할 수 있습니다.</p></details>
+      <details><summary>지금 결제해야 하나요?</summary><p>아니요. 사전 신청을 해 주시면 강의 오픈 시 사전 신청가로 결제할 수 있는 할인 쿠폰을 보내 드립니다.</p></details>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="ask">
+      <div class="ask-t">
+        <p class="ask-h">그 밖의 궁금한 사항이 있다면 카톡 채널로 문의주세요</p>
+        <a class="btn btn-primary" href="https://pf.kakao.com/_gxmcnn" target="_blank" rel="noopener">카톡 채널로 문의하기 <span aria-hidden="true">→</span></a>
+      </div>
+      <img src="assets/img/kakao-qr.png" alt="챗대리 카카오톡 채널 QR 코드" width="132" height="132" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- [11] 신청 폼 -->
+<section class="sec has-dia sec-apply" id="apply" aria-labelledby="apply-h">
+  <canvas class="dia" aria-hidden="true"></canvas>
+  <div class="wrap apply">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="n">11</span> / 사전 신청</p>
+      <h2 id="apply-h">오픈하면 가장 먼저 알려 드립니다</h2>
+      <p class="lead">강의 오픈 시 이메일과 문자로 할인 쿠폰을 보내 드려요.</p>
+      <p class="apply-date">오픈 예정일 : 1월 3일</p>
+      <p class="apply-count" hidden></p>
+      <div class="tier tier-on">
+        <p class="tier-k">사전신청 only</p>
+        <p class="tier-p"><b>109,000원</b><s>169,000원</s></p>
+      </div>
+      <p class="price-note">*사전 신청 시 특가 쿠폰을 드립니다. 그 외에는 정가로 오픈할 예정입니다.</p>
+      <p class="date-note">*개강 일정은 AI 트렌드 반영 등 커리큘럼 품질 유지를 위해 일부 변경되거나 지연될 수 있습니다.</p>
+    </div>
+    <form class="form" novalidate>
+      <label class="f-email"><span class="sr">이메일</span><input type="email" name="email" required autocomplete="email" placeholder="이메일 주소"></label>
+      <label class="f-tel"><span class="sr">휴대전화 번호</span><input type="tel" name="phone" required autocomplete="tel" pattern="01[0-9]-[0-9]{4}-[0-9]{4}" inputmode="numeric" maxlength="13" placeholder="010-1234-5678" title="010-1234-5678 형태로 입력해 주세요"></label>
+      <label class="hp" aria-hidden="true">홈페이지<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn-primary" type="submit">사전 신청하기 <span aria-hidden="true">→</span></button>
+      <p class="f-hint" aria-live="polite"></p>
+      <div class="f-agree">
+        <label class="f-check f-all"><input type="checkbox" data-all> 아래 내용에 모두 동의합니다</label>
+        <div class="f-row"><label class="f-check"><input type="checkbox" name="agree_privacy" required> <b>[필수]</b> 개인정보 수집·이용 동의</label><button type="button" class="f-more" data-terms="t-privacy">자세히</button></div>
+        <div class="f-row"><label class="f-check"><input type="checkbox" name="agree_newsletter"> <b class="opt">[선택]</b> 챗대리 뉴스레터 구독(광고성 정보 이메일 수신) 동의</label><a class="f-more" href="https://chatdaeri.com/newsletter-consent/" target="_blank" rel="noopener">자세히</a></div>
+        <p class="f-terms">AI 활용법과 강의 소식을 이메일로 받아 보세요. 뉴스레터 구독에 동의하지 않아도 사전 신청과 오픈 알림은 그대로 받으실 수 있습니다.</p>
+      </div>
+      <div class="f-ts" id="f-ts"></div>
+      <p class="f-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">© 챗대리 · 시너지랩스</div>
+</footer>
+
+<dialog class="terms" id="t-privacy" aria-labelledby="t-privacy-h">
+  <h3 id="t-privacy-h">개인정보 수집·이용 동의</h3>
+  <table>
+    <tr><th>수집 항목</th><td>이메일 주소, 휴대전화 번호</td></tr>
+    <tr><th>이용 목적</th><td>신청 접수 확인 메일, 신청하신 강의의 오픈 알림과 사전 신청 특가 쿠폰 발송(이메일·문자)</td></tr>
+    <tr><th>보유 기간</th><td>사전 신청 혜택 제공 종료 시까지(뉴스레터 구독에 동의한 경우 이메일은 구독 해지 시까지)</td></tr>
+  </table>
+  <p>자동·반복 신청을 막기 위해 신청할 때 접속 정보를 확인합니다(접속 IP를 되돌릴 수 없게 바꾼 값, 24시간 후 삭제).</p>
+  <p>개인정보 수집·이용에 동의하지 않을 수 있습니다. 다만 동의하지 않으면 사전 신청을 할 수 없습니다.</p>
+  <p>위탁·국외 이전 등 자세한 내용은 <a href="https://synergylabs.kr/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에서 확인하실 수 있습니다.</p>
+  <form method="dialog"><button class="btn btn-primary btn-sm">닫기</button></form>
+</dialog>
+
+<div class="sticky" aria-hidden="true">
+  <div class="wrap sticky-in">
+    <span class="sticky-deal"><span class="sticky-k">사전 신청</span><em>35%</em><b>109,000원</b><s class="sticky-list">169,000원</s></span>
+    <a class="btn btn-primary btn-sm" href="#apply" tabindex="-1">사전 신청 <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="motion.js"></script>
+<script src="diamonds.js"></script>
+<script src="hero.js"></script>
+<script>
+// 가운데 한 장, 양옆은 살짝 보이는 캐러셀(01 · 04). 끝없이 돌도록 카드를 복사해 6장 이상으로 만든다
+document.querySelectorAll('.pk').forEach(pk => {
+  const view = pk.querySelector('.pk-view'), box = pk.querySelector('.pk-in'), real = [...box.children];
+  while (box.children.length < 6) real.forEach(c => box.append(c.cloneNode(true)));
+  const all = [...box.children], n = all.length, small = matchMedia('(max-width: 760px)');
+  let at = 0, pos = all.map(() => null);
+  const fit = () => { view.style.height = small.matches ? Math.ceil(all[at].getBoundingClientRect().height) + 1 + 'px' : ''; };
+  const show = () => {
+    all.forEach((c, k) => {
+      const d = ((k - at + n / 2 + n) % n) - n / 2;
+      c.classList.toggle('jump', pos[k] === null || Math.abs(d - pos[k]) > 1);   // 화면 밖에서 반대쪽으로 옮길 때는 미끄러지지 않게
+      c.style.setProperty('--d', d); c.classList.toggle('on', d === 0);
+      c.inert = d !== 0; d ? c.setAttribute('aria-hidden', 'true') : c.removeAttribute('aria-hidden'); pos[k] = d;
+    });
+    fit();
+  };
+  const go = x => { at = (at + x + n) % n; show(); };
+  pk.querySelectorAll('.pk-b').forEach(b => b.addEventListener('click', () => go(Number(b.dataset.go))));
+  view.addEventListener('click', e => {   // 옆에 보이는 카드를 눌러도 넘어간다
+    const c = all[at].getBoundingClientRect(); if (e.clientX < c.left) go(-1); else if (e.clientX > c.right) go(1);
+  });
+  let x0 = 0, y0 = 0, own = false;   // own: 카드 안 설명을 미는 중이면 카드는 넘기지 않는다
+  view.addEventListener('touchstart', e => { own = !!e.target.closest('.anno ol'); x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  view.addEventListener('touchend', e => { if (own) return; const x = e.changedTouches[0].clientX - x0, y = e.changedTouches[0].clientY - y0; if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) go(x < 0 ? 1 : -1); }, { passive: true });
+  pk.classList.add('ready'); show();
+  const ro = new ResizeObserver(fit); real.forEach(c => ro.observe(c)); small.addEventListener('change', fit);
+});
+</script>
+<script>
+// 대시보드 설명 1~5: 휴대폰에서 점으로 넘겨 본다(복사된 카드까지 각각)
+document.querySelectorAll('.anno').forEach(an => {
+  const ol = an.querySelector('ol'), items = [...ol.children], marks = an.querySelectorAll('.anno-img i'), dots = document.createElement('div');
+  dots.className = 'dots';
+  items.forEach((li, k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `${k + 1} ${li.querySelector('b').textContent}`);
+    b.addEventListener('click', () => ol.scrollTo({ left: k * ol.clientWidth, behavior: 'smooth' })); dots.append(b);
+  });
+  ol.after(dots);
+  const sync = () => {
+    const at = ol.clientWidth ? Math.min(items.length - 1, Math.round(ol.scrollLeft / ol.clientWidth)) : 0;
+    [...dots.children].forEach((b, k) => k === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+    marks.forEach((m, k) => m.classList.toggle('on', k === at));
+  };
+  ol.addEventListener('scroll', sync, { passive: true }); sync();
+});
+</script>
+<script>
+// mav 화면: 보일 때만 재생. 움직임 줄이기 설정이면 멈춘 채 재생 버튼을 보인다
+document.querySelectorAll('[data-inview]').forEach(v => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause(); }, { threshold: 0.4 }).observe(v);
+});
+</script>
+<script>
+// 하단 고정 바: 히어로를 지나면 보이고, 신청 폼에 오면 숨김
+(() => {
+  const bar = document.querySelector('.sticky'), hero = document.getElementById('hero'), apply = document.getElementById('apply');
+  let pastHero = false, atApply = false;
+  const set = () => { const on = pastHero && !atApply; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); bar.querySelector('a').tabIndex = on ? 0 : -1; };
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; set(); }).observe(hero);
+  new IntersectionObserver(([e]) => { atApply = e.isIntersecting; set(); }, { threshold: 0.2 }).observe(apply);
+  // 사전 신청: Supabase 서버 함수가 봇 확인 → DB 저장 → 접수 메일 → (뉴스레터 동의 시) Ghost 확인 메일을 처리한다
+  const FN_URL = 'https://tkudxecgofobkhlsddfx.supabase.co/functions/v1/prelaunch-signup';
+  // Cloudflare Turnstile 공개 키. 로컬 미리보기에서는 Cloudflare 테스트 키를 쓴다(서버가 거부하므로 실제 저장은 배포 주소에서만)
+  const TS_KEY = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '1x00000000000000000000AA' : '0x4AAAAAAGIDxe61DJLx7rTJ';
+  let tsId = null;
+  window.onTurnstileLoad = () => { tsId = turnstile.render('#f-ts', { sitekey: TS_KEY, appearance: 'interaction-only', language: 'ko', action: 'prelaunch' }); };
+  if (window.turnstile && window.turnstile.render) window.onTurnstileLoad();
+  const tsReset = () => { try { if (tsId !== null) turnstile.reset(tsId); } catch (_) {} };
+  const form = document.querySelector('.form'), msg = form.querySelector('.f-msg'), btn = form.querySelector('button[type=submit]');
+  const all = form.querySelector('[data-all]'), boxes = [...form.querySelectorAll('.f-check input:not([data-all])')];
+  form.querySelectorAll('button.f-more').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.terms).showModal()));
+  document.querySelectorAll('dialog.terms').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  all.addEventListener('change', () => boxes.forEach(b => { b.checked = all.checked; }));
+  boxes.forEach(b => b.addEventListener('change', () => { all.checked = boxes.every(x => x.checked); }));
+  // 휴대전화: 숫자만 입력해도 010-1234-5678 형태로 맞춘다
+  form.phone.addEventListener('input', () => {
+    const d = form.phone.value.replace(/[^0-9]/g, '').slice(0, 11);
+    form.phone.value = d.length > 7 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length > 3 ? `${d.slice(0, 3)}-${d.slice(3)}` : d;
+  });
+  // 실시간 신청 인원: 100명을 넘으면 표시
+  fetch(FN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'count' }) })
+    .then(r => r.ok ? r.json() : null).then(j => {
+      if (!j || !(j.count > 100)) return;
+      const el = document.querySelector('.apply-count');
+      el.textContent = `지금까지 ${j.count.toLocaleString('ko-KR')}명이 사전 신청했어요`; el.hidden = false;
+    }).catch(() => {});
+  // 이메일 오타 방지: 접수 메일을 보낼 주소를 미리 보여 준다
+  const hint = form.querySelector('.f-hint');
+  form.email.addEventListener('input', () => {
+    const v = form.email.value.trim();
+    hint.textContent = form.email.checkValidity() && v ? `접수 메일을 보낼 주소: ${v}` : '';
+  });
+  // 뉴스레터 구독 확인 메일: Ghost가 같은 IP의 반복 요청을 막으므로 서버가 아닌 신청자 브라우저에서 직접 요청한다
+  const GHOST = 'https://blog.chatdaeri.com/members/api';
+  const ghostSignup = async email => {
+    try {
+      const t = await fetch(`${GHOST}/integrity-token/`);
+      const integrityToken = t.ok ? (await t.text()).trim() : undefined;
+      const r = await fetch(`${GHOST}/send-magic-link/`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, emailType: 'signup', labels: ['prelaunch-2612'], integrityToken })
+      });
+      return r.ok;
+    } catch (_) { return false; }
+  };
+  // 접수가 끝나면 카드 안을 비우고 안내 문구만 남긴다
+  // 뉴스레터 동의 시: 구독 확인 단계 안내
+  const NEWS = {
+    lead: '한 가지 더! 뉴스레터는 다음을 해 주셔야 정상 구독 처리됩니다.',
+    steps: ['메일함 열기', '가입 완료 요청 메일 열기 (보낸 메일 주소: noreply@blog.chatdaeri.com)', '회원가입 확인 버튼 클릭'],
+    notes: ['*만약 메일이 도착하지 않았다면 스팸 메일함을 확인해 주세요.', '신규 구독자에게는 웰컴 메일로 풍성한 AI 활용법 자료를 선물로 보내 드립니다 :)']
+  };
+  const DONE = {
+    ok: ['알림 신청이 정상 접수되었습니다.', '메일함을 확인해 주세요.'],
+    okNews: ['알림 신청이 정상 접수되었습니다.', NEWS],
+    okNewsFail: ['알림 신청이 정상 접수되었습니다.', '뉴스레터 구독 확인 메일은 보내지 못했어요. blog.chatdaeri.com에서 다시 구독해 주세요.'],
+    dup: ['이미 알림 신청하신 이메일입니다.', '오픈하면 이 주소로 알려 드릴게요.'],
+    dupNews: ['이미 알림 신청하신 이메일입니다.', NEWS],
+    dupNewsFail: ['이미 알림 신청하신 이메일입니다.', '뉴스레터 구독 확인 메일은 보내지 못했어요. blog.chatdaeri.com에서 다시 구독해 주세요.']
+  };
+  const done = kind => {
+    const [h, p] = DONE[kind];
+    const box = document.createElement('div'); box.className = 'f-done'; box.setAttribute('role', 'status');
+    const t = document.createElement('p'); t.className = 'f-done-h'; t.textContent = h;
+    box.append(t);
+    const el = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
+    if (typeof p === 'string') box.append(el('p', 'f-done-p', p));
+    else {
+      box.append(el('p', 'f-done-p', p.lead));
+      const ol = document.createElement('ol'); ol.className = 'f-done-steps';
+      p.steps.forEach(x => ol.append(el('li', '', x)));
+      box.append(ol, ...p.notes.map(x => el('p', 'f-done-note', x)));
+    } form.replaceChildren(box); form.classList.add('is-done');
+  };
+  // 로컬 미리보기 전용: index-final.html?done=ok 처럼 열면 완료 화면을 바로 보여 준다
+  if (/^(127\.0\.0\.1|localhost|host\.docker\.internal)$/.test(location.hostname)) {
+    const k = new URLSearchParams(location.search).get('done'); if (k && DONE[k]) done(k);
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { msg.textContent = '이메일·휴대전화 번호와 필수 동의 항목을 확인해 주세요.'; form.reportValidity(); return; }
+    if (form.website.value) { done('ok'); return; }
+    const token = (window.turnstile && tsId !== null) ? turnstile.getResponse(tsId) : '';
+    if (!token) { msg.textContent = '자동 확인을 진행하고 있습니다. 잠시 후 다시 눌러 주세요.'; return; }
+    const body = {
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      privacy_consent: form.agree_privacy.checked,
+      newsletter_optin: form.agree_newsletter.checked,
+      consent_version: 'v261221',
+      source_url: location.origin + location.pathname,
+      hp: form.website.value,
+      turnstile: token
+    };
+    btn.disabled = true; msg.textContent = '접수 중입니다…';
+    try {
+      const r = await fetch(FN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const res = await r.json().catch(() => ({}));
+      if (r.ok && (res.status === 'created' || res.status === 'duplicate')) {
+        const base = res.status === 'created' ? 'ok' : 'dup';
+        if (!res.newsletter) return done(base);
+        return done(base + (await ghostSignup(body.email) ? 'News' : 'NewsFail'));
+      }
+      const text = {
+        email: '이메일 주소를 확인해 주세요.',
+        phone: '휴대전화 번호를 010-1234-5678 형태로 입력해 주세요.',
+        consent: '필수 동의 항목에 동의해 주세요.',
+        bot: '자동 확인에 실패했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.',
+        rate: '같은 곳에서 신청이 여러 번 들어왔습니다. 1시간 뒤 다시 시도해 주세요.'
+      }[res.code];
+      msg.textContent = text || '접수하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    } catch (_) { msg.textContent = '네트워크 오류로 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.'; }
+    tsReset();
+    btn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>

@@ -276,6 +276,19 @@ kbd { font: 600 11px/1 var(--mono); padding: 3px 5px; border-radius: 4px; backgr
 .f-done-steps { display: inline-grid; gap: 8px; margin: 16px auto 14px; padding: 16px 22px 16px 40px; text-align: left; font-size: 14.5px; line-height: 1.5; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .f-done-steps li::marker { font-weight: 700; color: var(--accent-ink); }
 .f-done-note { margin: 4px auto 0; max-width: 480px; font-size: 13px; line-height: 1.6; color: var(--ink-3); word-break: keep-all; }
+.sec-fit { border-top: 1.5px solid var(--ink); }
+.fit { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+.fit-card { padding: 28px 30px; border: 2px solid var(--ink); border-radius: 18px; background: var(--white); }
+.fit-no { background: var(--card); border-color: var(--line-2); }
+.fit-k { margin-bottom: 14px; font-size: 15px; font-weight: 700; color: var(--accent-ink); }
+.fit-no .fit-k { color: var(--ink-3); }
+.fit-card ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.fit-card li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.fit-card li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.fit-no li { color: var(--ink-2); }
+.fit-no li::before { background: var(--line-2); }
+@media (max-width: 760px) { .fit { grid-template-columns: 1fr; } .fit-card { padding: 22px; } }
+.apply-count { margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--accent-ink); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .foot { padding: 32px 0 96px; font-size: 13px; color: var(--ink-3); border-top: 1.5px solid var(--ink); }
@@ -338,3 +351,33 @@ kbd { font: 600 11px/1 var(--mono); padding: 3px 5px; border-radius: 4px; backgr
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .dots i { animation: none; } }
 
+
+/* 자가 점검 */
+.sec-check { border-top: 1.5px solid var(--ink); }
+.signs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.sign { padding: 28px 30px; border: 2px solid var(--ink); border-radius: 18px; background: var(--white); }
+.sign h3 { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
+.sign p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 56px 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.stats div { display: flex; flex-direction: column-reverse; gap: 6px; padding: 26px 20px; text-align: center; }
+.stats div + div { border-left: 1px solid var(--line); }
+.stats dd { margin: 0; font-family: var(--serif); font-size: clamp(30px, 3.4vw, 42px); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+.stats dt { font-size: 14px; color: var(--ink-3); }
+.sec-check .fit-card li::before { content: "✓"; top: 0; width: auto; height: auto; border-radius: 0; background: none; color: var(--accent-ink); font-weight: 700; }
+.sec-check .fit-no li::before { content: "✕"; color: var(--ink-3); }
+.check-close { margin: 48px 0 40px; font-family: var(--serif); font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; text-align: center; word-break: keep-all; }
+.quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.quote { margin: 0; padding: 28px 30px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--line-2); }
+.quote blockquote { margin: 0; font-size: 17px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+.quote blockquote::before { content: "“"; display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--accent); }
+.quote figcaption { margin-top: 16px; font-size: 14px; color: var(--ink-3); }
+@media (max-width: 760px) {
+  .signs, .quotes { grid-template-columns: 1fr; }
+  .sign, .quote { padding: 22px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats div:nth-child(3) { border-left: 0; }
+  .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+.quotes-wall { display: block; columns: 3 300px; column-gap: 20px; }
+.quotes-wall .quote { break-inside: avoid; margin-bottom: 20px; }
