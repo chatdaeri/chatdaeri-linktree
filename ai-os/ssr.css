@@ -113,7 +113,7 @@
 .a-spark { animation: a-spark 5s infinite; } @keyframes a-spark { 0% { opacity: 0; } 37% { opacity: 1; } 47% { opacity: .15; } 57% { opacity: 1; } 67% { opacity: .15; } 77% { opacity: 1; } 92% { opacity: 0; } }
 .a-fly { opacity: 0; animation: a-fly 5s calc(1.9s + var(--d, 0) * .5s) infinite; } @keyframes a-fly { 0% { opacity: 1; transform: translate(0, 0); } 5% { transform: translate(16px, -26px); } 10% { transform: translate(38px, -42px); } 15% { transform: translate(64px, -48px); } 20% { transform: translate(88px, -44px); } 25%, 100% { opacity: 0; transform: translate(108px, -34px); } }
 .a-blink { animation: a-blink 3.4s infinite; } @keyframes a-blink { 0% { opacity: 1; } 62% { opacity: 0; } 66% { opacity: 1; } }
-.a-read { animation: a-read 5s infinite; } @keyframes a-read { 0% { transform: translate(6px, 0); } 12% { transform: translate(8px, -4px); } 26% { transform: translate(8px, -2px); } 40% { transform: translate(8px, 0); } 54% { transform: translate(8px, 2px); } 68% { transform: translate(8px, 4px); } 84% { transform: none; } }
+.a-read { animation: a-read 5s infinite; } @keyframes a-read { 0% { transform: none; } 8% { transform: translate(6px, 0); } 20% { transform: none; } 32% { transform: translate(6px, 0); } 44% { transform: none; } 56% { transform: translate(6px, 0); } 68%, 100% { transform: none; } }
 .a-line { transform-box: fill-box; transform-origin: left; animation: a-line 5s infinite; animation-delay: calc(var(--d, 0) * .62s) !important; } @keyframes a-line { 0% { transform: scaleX(0); } 3% { transform: scaleX(.25); } 6% { transform: scaleX(.5); } 9% { transform: scaleX(.75); } 12%, 100% { transform: none; } }
 .a-chk { animation: a-chk 5s infinite; animation-delay: calc(var(--d, 0) * .62s) !important; } @keyframes a-chk { 0% { opacity: 0; } 12% { opacity: 1; } }
 .a-min { animation: a-turn 4s infinite; } .a-hour { animation: a-turn 48s infinite; } @keyframes a-turn { 0% { transform: rotate(0); } 25% { transform: rotate(90deg); } 50% { transform: rotate(180deg); } 75% { transform: rotate(270deg); } }
@@ -131,12 +131,12 @@
 .auto .cond { max-width: none; margin: 0; padding: 14px 20px; border-top: 2px solid var(--ink); text-align: center; }
 .slot { display: grid; place-content: center; gap: 6px; aspect-ratio: 1176 / 1008; padding: 24px; text-align: center; color: var(--ink-2); font-size: 16px; background: repeating-linear-gradient(135deg, var(--paper-2) 0 10px, var(--white) 10px 20px); } .slot b { font-size: 18px; color: var(--ink); }
 /* 3단계: 번호 길 + 같은 높이 카드 */
-.lvls { position: relative; list-style: none; margin: 0; padding: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; } .lvls > li { position: relative; display: flex; flex-direction: column; } .lvls .node { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 22px; border: 2px solid var(--ink); border-radius: 50%; background: var(--white); font: 700 19px/1 var(--serif); transition: background .2s; }
+.lvls { position: relative; list-style: none; margin: 0; padding: 58px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; } .lvls > li { position: relative; display: flex; flex-direction: column; } .lvls .node { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 22px; border: 2px solid var(--ink); border-radius: 50%; background: var(--white); font: 700 19px/1 var(--serif); transition: background .2s; }
 .lvls > li:nth-child(-n+2)::before { content: ""; position: absolute; left: 50%; top: 21px; width: calc(100% + 24px); height: 2px; background: var(--ink); }
 .lvls[data-at="1"] > li:nth-child(1) .node, .lvls[data-at="2"] > li:nth-child(2) .node, .lvls[data-at="3"] > li:nth-child(3) .node { background: var(--accent); } .lvls[data-at="1"] > li:nth-child(1) article, .lvls[data-at="2"] > li:nth-child(2) article, .lvls[data-at="3"] > li:nth-child(3) article { box-shadow: 8px 8px 0 var(--accent); transform: translate(-3px, -3px); }
 .lvls article { flex: 1; display: flex; flex-direction: column; border: 2px solid var(--ink); border-radius: 18px; background: var(--white); transition: box-shadow .25s, transform .25s; } .lvls article > div { flex: 1; padding: 26px 26px 24px; } .lvls span { display: inline-block; padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 8px; font-size: 15px; font-weight: 700; line-height: 1.2; background: var(--white); } .lvls > li:nth-child(2) span { background: var(--accent); } .lvls > li:nth-child(3) span { background: var(--ink); color: #fff; } .lvls h3 { margin-top: 14px; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.45; letter-spacing: -.025em; text-wrap: balance; }
 .lvls figure { margin: 0; border-top: 2px solid var(--ink); border-radius: 0 0 16px 16px; background: var(--paper-2); overflow: hidden; } .sc { display: block; width: 100%; height: auto; } .sc .tile { font: 700 30px var(--serif); text-anchor: middle; } .sc .lb { font: 700 14px var(--font); fill: var(--ink); }
-.lvls > .hop { position: absolute; left: calc((100% - 48px) / 6 - 28px); top: 7px; width: 56px; } .hop svg { display: block; width: 100%; }
+.lvls > .hop { position: absolute; left: calc((100% - 48px) / 6 - 27px); top: 1px; width: 54px; } .hop svg { display: block; width: 100%; }
 .b-load { transform-origin: 72px 0; animation: b-load 5s infinite; animation-timing-function: linear !important; } @keyframes b-load { 0%, 4% { transform: scaleX(0); } 26%, 100% { transform: none; } } .b-pop { transform-box: fill-box; transform-origin: center; animation: b-pop 5s infinite; animation-delay: calc(1.35s + var(--d, 0) * .32s) !important; animation-timing-function: cubic-bezier(.2, 1.3, .4, 1) !important; animation-fill-mode: backwards; } @keyframes b-pop { 0% { opacity: 0; transform: scale(.4); } 6%, 70% { opacity: 1; transform: none; } 73%, 100% { opacity: 0; transform: none; } }
 .b-tok { transform-origin: 84px 0; animation: b-tok 5s infinite; animation-timing-function: cubic-bezier(.6, 0, .2, 1) !important; } @keyframes b-tok { 0%, 8% { transform: none; } 30%, 94% { transform: scaleX(.27); } 100% { transform: none; } }
 .b-in { animation: b-in 3.6s infinite; animation-delay: calc(var(--d, 0) * -1.2s) !important; animation-timing-function: cubic-bezier(.5, 0, .7, .4) !important; } @keyframes b-in { 0% { opacity: 0; transform: translateX(-14px); } 14%, 45% { opacity: 1; transform: none; } 78%, 100% { opacity: 0; transform: translateX(86px) scale(1); } } .b-dash { animation: b-dash 1s linear infinite; } @keyframes b-dash { to { stroke-dashoffset: -18; } }
@@ -180,3 +180,56 @@
 @media (min-width: 700px) and (max-width: 900px) { .four { grid-template-columns: 1fr 1fr; gap: 16px; } .four > li > div:first-child { padding: 28px 18px 22px; } .four h3 { font-size: 20px; } .four h3 + p { font-size: 16px; } .plg { aspect-ratio: auto; height: 304px; } .plg ul { width: calc(100% - 32px); margin-left: 0; transform: translateX(-50%); } .pl-in { width: calc(100% - 24px); margin-left: 0; transform: translateX(-50%); } #why-ssr .four > li > svg.il { height: 304px; aspect-ratio: auto; } #kit .il.kt { height: 210px; aspect-ratio: auto; } #kit .fo { grid-template-columns: 1fr 1fr; gap: 14px 0; padding: 18px; } }
 /* 폭이 좁은 폰: 맨 위 제목을 두 줄로 */
 @media (max-width: 389px) { #hero h1 { font-size: clamp(30px, 9.6vw, 38px); } }
+#hero h1 small { display: block; margin-top: 14px; font: 600 clamp(15px, 1.4vw, 19px)/1.4 var(--font); letter-spacing: -.01em; color: var(--ink-2); }
+.sc .a-got { animation-name: a-hop-s; } @keyframes a-hop-s { 0% { transform: none; } 3% { transform: translateY(-3px); } 6% { transform: translateY(-6px); } 9% { transform: translateY(-3px); } 12%, 100% { transform: none; } }
+.four > .wide { grid-column: 1 / -1; } .four > .wide > div:first-child { flex: none; } .il .tile { font: 700 27px var(--serif); text-anchor: middle; } .il .nm { font: 700 27px var(--font); text-anchor: middle; letter-spacing: -.01em; }
+@media (min-width: 901px) { .four > .wide > svg.il { aspect-ratio: 984 / 260; } }
+.a-swap { animation: a-swap 9s calc(var(--d, 0) * 3s) infinite backwards; } @keyframes a-swap { 0% { transform: translateX(-490px); } 1.4% { transform: translateX(-340px); } 2.6% { transform: translateX(-210px); } 3.8% { transform: translateX(-110px); } 5% { transform: translateX(-44px); } 6% { transform: translateX(-16px); } 7% { transform: none; } 28% { transform: translateX(-16px); } 29% { transform: translateX(-60px); } 30% { transform: translateX(-150px); } 31.2% { transform: translateX(-280px); } 32.3% { transform: translateX(-400px); } 33.3%, 100% { transform: translateX(-490px); } }
+.a-on { animation: a-on 3s infinite; } @keyframes a-on { 0% { opacity: 0; } 21% { opacity: 1; } 84%, 100% { opacity: 0; } }
+.a-off { opacity: 0; animation: a-off 3s infinite; } @keyframes a-off { 0% { opacity: 1; } 21% { opacity: 0; } 84%, 100% { opacity: 1; } }
+.a-zap { opacity: 0; animation: a-zap 3s infinite; } @keyframes a-zap { 0% { opacity: 0; } 21% { opacity: 1; } 25% { opacity: 0; } 29% { opacity: 1; } 33%, 100% { opacity: 0; } }
+.a-wake { animation: a-wake 3s infinite; } @keyframes a-wake { 0% { transform: none; } 24% { transform: translateY(-6px); } 27% { transform: translateY(-10px); } 30% { transform: translateY(-6px); } 33%, 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .a-swap.d1, .a-swap.d2 { opacity: 0; } }
+
+/* 플러스 캐릭터: 모양을 겹쳐 두고 차례로 하나씩 보인다 */
+.pf { opacity: 0; animation-timing-function: steps(1) !important; animation-delay: 0s !important; } .pf.on { opacity: 1; }
+.p-brain0 { animation: p-brain0 5s infinite; } @keyframes p-brain0 { 0% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
+.p-brain1 { animation: p-brain1 5s infinite; } @keyframes p-brain1 { 0% { opacity: 0; } 30% { opacity: 1; } 36% { opacity: 0; } 100% { opacity: 0; } }
+.p-brain2 { animation: p-brain2 5s infinite; } @keyframes p-brain2 { 0% { opacity: 0; } 36% { opacity: 1; } 40% { opacity: 0; } 100% { opacity: 0; } }
+.p-brain3 { animation: p-brain3 5s infinite; } @keyframes p-brain3 { 0% { opacity: 0; } 40% { opacity: 1; } 46% { opacity: 0; } 100% { opacity: 0; } }
+.p-brain4 { animation: p-brain4 5s infinite; } @keyframes p-brain4 { 0% { opacity: 0; } 46% { opacity: 1; } 74% { opacity: 0; } 86% { opacity: 1; } 100% { opacity: 1; } }
+.p-brain5 { animation: p-brain5 5s infinite; } @keyframes p-brain5 { 0% { opacity: 0; } 74% { opacity: 1; } 86% { opacity: 0; } 100% { opacity: 0; } }
+.p-read0 { animation: p-read0 5s infinite; } @keyframes p-read0 { 0% { opacity: 1; } 8% { opacity: 0; } 20% { opacity: 1; } 32% { opacity: 0; } 100% { opacity: 0; } }
+.p-read1 { animation: p-read1 5s infinite; } @keyframes p-read1 { 0% { opacity: 0; } 8% { opacity: 1; } 20% { opacity: 0; } 32% { opacity: 1; } 44% { opacity: 0; } 100% { opacity: 0; } }
+.p-read4 { animation: p-read4 5s infinite; } @keyframes p-read4 { 0% { opacity: 0; } 44% { opacity: 1; } 56% { opacity: 0; } 100% { opacity: 0; } }
+.p-read5 { animation: p-read5 5s infinite; } @keyframes p-read5 { 0% { opacity: 0; } 56% { opacity: 1; } 68% { opacity: 0; } 100% { opacity: 0; } }
+.p-read6 { animation: p-read6 5s infinite; } @keyframes p-read6 { 0% { opacity: 0; } 68% { opacity: 1; } 80% { opacity: 0; } 90% { opacity: 1; } 100% { opacity: 1; } }
+.p-read7 { animation: p-read7 5s infinite; } @keyframes p-read7 { 0% { opacity: 0; } 80% { opacity: 1; } 90% { opacity: 0; } 100% { opacity: 0; } }
+.p-work0 { animation: p-work0 4s infinite; } @keyframes p-work0 { 0% { opacity: 1; } 4% { opacity: 0; } 100% { opacity: 0; } }
+.p-work1 { animation: p-work1 4s infinite; } @keyframes p-work1 { 0% { opacity: 0; } 4% { opacity: 1; } 8% { opacity: 0; } 100% { opacity: 0; } }
+.p-work2 { animation: p-work2 4s infinite; } @keyframes p-work2 { 0% { opacity: 0; } 8% { opacity: 1; } 14% { opacity: 0; } 100% { opacity: 0; } }
+.p-work3 { animation: p-work3 4s infinite; } @keyframes p-work3 { 0% { opacity: 0; } 14% { opacity: 1; } 70% { opacity: 0; } 100% { opacity: 0; } }
+.p-work4 { animation: p-work4 4s infinite; } @keyframes p-work4 { 0% { opacity: 0; } 70% { opacity: 1; } 82% { opacity: 0; } 100% { opacity: 0; } }
+.p-work5 { animation: p-work5 4s infinite; } @keyframes p-work5 { 0% { opacity: 0; } 82% { opacity: 1; } 95% { opacity: 0; } 100% { opacity: 0; } }
+.p-work6 { animation: p-work6 4s infinite; } @keyframes p-work6 { 0% { opacity: 0; } 95% { opacity: 1; } 100% { opacity: 1; } }
+.p-answer0 { animation: p-answer0 4s infinite; } @keyframes p-answer0 { 0% { opacity: 1; } 16% { opacity: 0; } 19% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; } }
+.p-answer1 { animation: p-answer1 4s infinite; } @keyframes p-answer1 { 0% { opacity: 0; } 16% { opacity: 1; } 19% { opacity: 0; } 100% { opacity: 0; } }
+.p-answer3 { animation: p-answer3 4s infinite; } @keyframes p-answer3 { 0% { opacity: 0; } 24% { opacity: 1; } 34% { opacity: 0; } 44% { opacity: 1; } 54% { opacity: 0; } 100% { opacity: 0; } }
+.p-answer4 { animation: p-answer4 4s infinite; } @keyframes p-answer4 { 0% { opacity: 0; } 34% { opacity: 1; } 44% { opacity: 0; } 54% { opacity: 1; } 64% { opacity: 0; } 100% { opacity: 0; } }
+.p-answer7 { animation: p-answer7 4s infinite; } @keyframes p-answer7 { 0% { opacity: 0; } 64% { opacity: 1; } 100% { opacity: 1; } }
+.p-idle0 { animation: p-idle0 5s infinite; } @keyframes p-idle0 { 0% { opacity: 1; } 18% { opacity: 0; } 32% { opacity: 1; } 44% { opacity: 0; } 47% { opacity: 1; } 58% { opacity: 0; } 100% { opacity: 0; } }
+.p-idle1 { animation: p-idle1 5s infinite; } @keyframes p-idle1 { 0% { opacity: 0; } 18% { opacity: 1; } 32% { opacity: 0; } 100% { opacity: 0; } }
+.p-idle3 { animation: p-idle3 5s infinite; } @keyframes p-idle3 { 0% { opacity: 0; } 44% { opacity: 1; } 47% { opacity: 0; } 100% { opacity: 0; } }
+.p-idle5 { animation: p-idle5 5s infinite; } @keyframes p-idle5 { 0% { opacity: 0; } 58% { opacity: 1; } 72% { opacity: 0; } 86% { opacity: 1; } 100% { opacity: 1; } }
+.p-idle6 { animation: p-idle6 5s infinite; } @keyframes p-idle6 { 0% { opacity: 0; } 72% { opacity: 1; } 86% { opacity: 0; } 100% { opacity: 0; } }
+.p-deal0 { animation: p-deal0 6s infinite; } @keyframes p-deal0 { 0% { opacity: 1; } 3% { opacity: 0; } 100% { opacity: 0; } }
+.p-deal1 { animation: p-deal1 6s infinite; } @keyframes p-deal1 { 0% { opacity: 0; } 3% { opacity: 1; } 22% { opacity: 0; } 100% { opacity: 0; } }
+.p-deal2 { animation: p-deal2 6s infinite; } @keyframes p-deal2 { 0% { opacity: 0; } 22% { opacity: 1; } 42% { opacity: 0; } 56% { opacity: 1; } 72% { opacity: 0; } 84% { opacity: 1; } 100% { opacity: 1; } }
+.p-deal3 { animation: p-deal3 6s infinite; } @keyframes p-deal3 { 0% { opacity: 0; } 42% { opacity: 1; } 56% { opacity: 0; } 72% { opacity: 1; } 84% { opacity: 0; } 100% { opacity: 0; } }
+.p-plug0 { animation: p-plug0 3s infinite; } @keyframes p-plug0 { 0% { opacity: 1; } 21% { opacity: 0; } 92% { opacity: 1; } 100% { opacity: 1; } }
+.p-plug1 { animation: p-plug1 3s infinite; } @keyframes p-plug1 { 0% { opacity: 0; } 21% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
+.p-plug2 { animation: p-plug2 3s infinite; } @keyframes p-plug2 { 0% { opacity: 0; } 30% { opacity: 1; } 84% { opacity: 0; } 100% { opacity: 0; } }
+.p-plug3 { animation: p-plug3 3s infinite; } @keyframes p-plug3 { 0% { opacity: 0; } 84% { opacity: 1; } 92% { opacity: 0; } 100% { opacity: 0; } }
+.p-sit { animation: p-sit 5s steps(1) infinite; animation-timing-function: steps(1) !important; } @keyframes p-sit { 0% { transform: none; } 36% { transform: translateY(25px); } 40% { transform: none; } 74% { transform: translateY(10px); } 86%, 100% { transform: none; } }
+.hop svg { overflow: visible; } .hop .pf { animation: none; opacity: 0; } .hop[data-p="stand"] .h-stand, .hop[data-p="press"] .h-press, .hop[data-p="fly"] .h-fly { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pf { animation: none !important; } }
