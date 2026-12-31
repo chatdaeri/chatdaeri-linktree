@@ -121,14 +121,16 @@ document.querySelectorAll('video[data-pan]').forEach(v => {
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); w.classList.add('on'); } }, { threshold: .6 }).observe(w);
 })();
 
-// 단계 길: Clawd가 1 → 2 → 3으로 뛰고, 도착한 단계의 카드가 도드라진다
+// 단계 길: 플러스 캐릭터가 1 → 2 → 3으로 뛰고, 도착한 단계의 카드가 도드라진다
 (() => {
   const l = document.querySelector('.lvls'), h = l && l.querySelector('.hop'); if (!h || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let at = 1, id = 0;
-  const step = () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const step = async () => {
+    h.dataset.p = 'press'; await wait(140); h.dataset.p = 'fly';
     const to = at % 3 + 1, w = (l.clientWidth + 24) / 3, a = (at - 1) * w, b = (to - 1) * w;
     const go = h.animate([{ transform: `translate(${a}px,0)`, easing: 'cubic-bezier(.3,0,.6,1)' }, { transform: `translate(${(a + b) / 2}px,${to > at ? -36 : -58}px)`, easing: 'cubic-bezier(.4,0,.8,1)' }, { transform: `translate(${b}px,0)` }], { duration: to > at ? 520 : 700, fill: 'forwards' });
-    go.onfinish = () => { at = to; l.dataset.at = at; };
+    go.onfinish = () => { at = to; l.dataset.at = at; h.dataset.p = 'press'; setTimeout(() => { h.dataset.p = 'stand'; }, 140); };
   };
   new IntersectionObserver(e => { clearInterval(id); if (e[0].isIntersecting) id = setInterval(step, 3000); }, { threshold: .3 }).observe(l);
 })();
