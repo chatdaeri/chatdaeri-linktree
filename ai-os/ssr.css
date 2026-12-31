@@ -230,6 +230,6 @@
 .p-plug1 { animation: p-plug1 3s infinite; } @keyframes p-plug1 { 0% { opacity: 0; } 21% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
 .p-plug2 { animation: p-plug2 3s infinite; } @keyframes p-plug2 { 0% { opacity: 0; } 30% { opacity: 1; } 84% { opacity: 0; } 100% { opacity: 0; } }
 .p-plug3 { animation: p-plug3 3s infinite; } @keyframes p-plug3 { 0% { opacity: 0; } 84% { opacity: 1; } 92% { opacity: 0; } 100% { opacity: 0; } }
-.p-sit { animation: p-sit 5s steps(1) infinite; animation-timing-function: steps(1) !important; } @keyframes p-sit { 0% { transform: none; } 36% { transform: translateY(25px); } 40% { transform: none; } 74% { transform: translateY(10px); } 86%, 100% { transform: none; } }
+.p-sit { animation: p-sit 5s steps(1) infinite; animation-timing-function: steps(1) !important; } @keyframes p-sit { 0% { transform: none; } 36% { transform: translateY(24px); } 40% { transform: none; } 74% { transform: translateY(6px); } 86%, 100% { transform: none; } }
 .hop svg { overflow: visible; } .hop .pf { animation: none; opacity: 0; } .hop[data-p="stand"] .h-stand, .hop[data-p="press"] .h-press, .hop[data-p="fly"] .h-fly { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .pf { animation: none !important; } }
